@@ -582,4 +582,3 @@ imported from existing local case records and retain that provenance. Legacy
 single-circuit records remain in their original run directories. No new QPU work
 was submitted. The source repository includes the archive CLI, offline browser
 and account tutorial, not these private archives or credentials.
-
