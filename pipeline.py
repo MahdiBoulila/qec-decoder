@@ -36,6 +36,132 @@ def qubit_mapping(circuit):
     return {q: index for index, q in enumerate(ids)}
 
 
+def reused_surface_memory(rounds=9, noise=0.01, basis='z', *, reuse_seed=None,
+                          cx_order=(0, 1, 2, 3)):
+    """Serialize five weight-two boundary checks on neighboring check ancillas.
+
+    Stim coordinates identify checks in DETECTOR annotations, even when the
+    measurement that feeds a check comes from a shared ancilla wire.
+    """
+    source = generated_memory(distance=9, rounds=rounds, noise=noise, basis=basis)
+    if tuple(cx_order) != (0, 1, 2, 3):
+        if sorted(cx_order) != [0, 1, 2, 3]:
+            raise ValueError('cx_order must permute the four extraction layers')
+        operations = list(source.flattened())
+        reordered = stim.Circuit()
+        cursor = 0
+        while cursor < len(operations):
+            if operations[cursor].name != 'CX':
+                reordered.append(operations[cursor])
+                cursor += 1
+                continue
+            layers = []
+            for _ in range(4):
+                if operations[cursor].name != 'CX':
+                    raise ValueError('Expected four extraction layers')
+                layer = [operations[cursor]]
+                cursor += 1
+                while operations[cursor].name in {'DEPOLARIZE2', 'TICK'}:
+                    layer.append(operations[cursor])
+                    cursor += 1
+                layers.append(layer)
+            for index in cx_order:
+                for op in layers[index]:
+                    reordered.append(op)
+        # A layer permutation can change the measured checks. Reject schedules
+        # that introduce nondeterministic detectors before assigning shared wires.
+        reordered.detector_error_model(decompose_errors=True)
+        source = reordered
+    # Each boundary check uses a subset of its host's data neighbors. Sharing
+    # therefore adds no edges to the abstract data-to-ancilla interaction graph.
+    shared = {2: 21, 6: 25, 38: 40, 175: 156, 187: 168}
+    if reuse_seed is not None:
+        # Eligible boundary checks have a unique bulk host that already
+        # touches both data qubits. Draw without replacement once per circuit.
+        checks = next(op.targets_copy() for op in source.flattened() if op.name == 'MR')
+        support = {target.value: set() for target in checks}
+        for op in source.flattened():
+            if op.name == 'MR':
+                break
+            if op.name == 'CX':
+                wires = [target.value for target in op.targets_copy()]
+                for a, b in zip(wires[::2], wires[1::2], strict=True):
+                    check, data = (a, b) if a in support else (b, a)
+                    support[check].add(data)
+        eligible = {check: next(host for host, neighbors in support.items() if data < neighbors)
+                    for check, data in support.items() if len(data) == 2}
+        selected = np.random.default_rng(reuse_seed).choice(sorted(eligible), size=5, replace=False)
+        shared = {int(check): eligible[check] for check in selected}
+    result = stim.Circuit()
+    measurement_indices = []
+    measurement_count = 0
+    deferred = []
+    def append_measurement(name, original_targets, physical_targets, args):
+        """Track the new absolute record index for each original measurement."""
+        nonlocal measurement_count
+        result.append(name, physical_targets, args)
+        for old_index, new_index in zip(original_targets, range(
+                measurement_count, measurement_count + len(physical_targets)), strict=True):
+            measurement_indices[old_index] = new_index
+        measurement_count += len(physical_targets)
+
+    for op in source.flattened():
+        name, args, targets = op.name, op.gate_args_copy(), op.targets_copy()
+        if name in {'DETECTOR', 'OBSERVABLE_INCLUDE'}:
+            remapped = [stim.target_rec(measurement_indices[len(measurement_indices) + t.value]
+                                        - measurement_count) for t in targets]
+            result.append(name, remapped, args)
+            continue
+        if name == 'TICK':
+            result.append(name)
+            continue
+        qubits = [t.value for t in targets]
+        if name in {'M', 'MX', 'MR'}:
+            first_index = len(measurement_indices)
+            measurement_indices.extend([-1] * len(qubits))
+            records = dict(zip(qubits, range(first_index, len(measurement_indices)), strict=True))
+            main = [q for q in qubits if q not in shared]
+            append_measurement(name, [records[q] for q in main], main, args)
+            if name == 'MR':
+                # The primary MR resets each host before its second check.
+                # Give that reset its own fault location. The source's normal
+                # post-MR reset faults are emitted after the second MR.
+                if noise:
+                    result.append('X_ERROR', list(shared.values()), noise)
+                for operation, wires, parameters in deferred:
+                    if operation in {'H', 'CX'}:
+                        result.append('TICK')
+                    result.append(operation, wires, parameters)
+                result.append('TICK')
+                secondary = [q for q in qubits if q in shared]
+                append_measurement(name, [records[q] for q in secondary],
+                                   [shared[q] for q in secondary], args)
+                deferred.clear()
+            continue
+        if name in {'CX', 'DEPOLARIZE2'}:
+            width = 2
+        else:
+            width = 1
+        main, second = [], []
+        for index in range(0, len(qubits), width):
+            group = qubits[index:index+width]
+            if any(q in shared for q in group):
+                second.extend(shared.get(q, q) for q in group)
+            else:
+                main.extend(group)
+        if main:
+            result.append(name, main, args)
+        # Drop retired wires from initial preparation and coordinate metadata.
+        # A pre-MR flip belongs to the second check; an initial/post-MR flip
+        # already exists for each host and must not be duplicated.
+        if second and (name in {'H', 'CX', 'DEPOLARIZE1', 'DEPOLARIZE2'}
+                       or (name == 'X_ERROR' and deferred)):
+            deferred.append((name, second, args))
+    if deferred or measurement_count != source.num_measurements:
+        raise ValueError('Incomplete reused-ancilla extraction schedule')
+    return result
+
+
 def with_noise_probability(circuit, probability):
     """Replace generated scalar noise priors, preserving the ideal gate sequence."""
     if not 0 <= probability < 1:
@@ -213,6 +339,11 @@ def main():
     gen.add_argument('--distance', type=int, default=7)
     gen.add_argument('--rounds', type=int, default=7)
     gen.add_argument('--noise', type=float, default=0.01)
+    gen.add_argument('--reuse-ancillas', action='store_true',
+                     help='Use the 156-wire distance-9 rotated surface-code schedule')
+    gen.add_argument('--reuse-seed', type=int, help='Choose five boundary checks reproducibly')
+    gen.add_argument('--cx-order', type=int, nargs=4, choices=range(4),
+                     help='Permute the four extraction layers for the reused-ancilla circuit')
     for name in ['local', 'prepare', 'submit']:
         p = sub.add_parser(name)
         p.add_argument('circuit')
@@ -232,7 +363,16 @@ def main():
     args = parser.parse_args()
     if args.command == 'example':
         try:
-            c = generated_memory(args.code, args.distance, args.rounds, args.noise, args.basis)
+            if args.reuse_ancillas:
+                if args.code != 'surface' or args.distance != 9:
+                    raise ValueError('--reuse-ancillas requires surface code at distance 9')
+                c = reused_surface_memory(args.rounds, args.noise, args.basis,
+                                          reuse_seed=args.reuse_seed,
+                                          cx_order=args.cx_order or (0, 1, 2, 3))
+            else:
+                if args.reuse_seed is not None or args.cx_order is not None:
+                    raise ValueError('--reuse-seed and --cx-order require --reuse-ancillas')
+                c = generated_memory(args.code, args.distance, args.rounds, args.noise, args.basis)
         except ValueError as exc:
             parser.error(str(exc))
         c.to_file(args.out)

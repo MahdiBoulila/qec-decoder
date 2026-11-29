@@ -1,0 +1,24 @@
+{
+  "backend": "ibm_marrakesh",
+  "calibrated_at": "2026-11-12T19:32:30-05:00",
+  "profile_sha256": "0110dbd6c554b298375b5718b39506b1c1b84db30c4051bb505975b52f07695f",
+  "basis": "x",
+  "reuse_seed": 2,
+  "router_seed": 42,
+  "shots": 50000,
+  "sample_seed": 20261113,
+  "rounds": 9,
+  "raw_failures": 25096,
+  "decoded_failures": 25113,
+  "detector_event_fraction": 0.45544344444444446,
+  "model_duration_s": 0.0002180879999999916,
+  "assumptions": [
+    "Per-instruction CZ and single-qubit gate infidelity converted to depolarizing Pauli probability",
+    "Symmetric measured readout error; reset ideal because no independent reset error is published",
+    "Idle T1/T2 Pauli twirl with ASAP barriers; fully mixed idle channel when T1/T2 missing",
+    "Calibration sentinel/outlier gate errors capped at a fully depolarized channel; full-width stress scenario",
+    "Ordinary PyMatching with the 1% source DEM; no routed calibration used by the decoder",
+    "No leakage, crosstalk, drift, or correlated readout model"
+  ],
+  "uniform_fault_audit_graphlike_witness": 5
+}

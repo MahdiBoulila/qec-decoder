@@ -5,3 +5,6 @@ qiskit>=2,<3
 qiskit-aer>=0.17,<1
 qiskit-ibm-runtime>=0.40,<1
 tqec>=0.2,<0.3
+matplotlib>=3.9,<4
+scipy>=1.13,<2
+networkx>=3.3,<4

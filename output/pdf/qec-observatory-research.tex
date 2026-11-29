@@ -1,0 +1,719 @@
+% QEC Observatory research record. Compile with: tectonic qec-observatory-research.tex
+% All schematic sketches are editable TikZ; measured figure assets are in experiments_data.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.78in,headheight=16pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,longtable}
+\usepackage{graphicx,xcolor,tikz,pgfplots,fancyhdr,hyperref,url,enumitem}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{16324F}
+\definecolor{blue}{HTML}{24618D}
+\definecolor{teal}{HTML}{16806A}
+\definecolor{red}{HTML}{B32636}
+\definecolor{amber}{HTML}{985A10}
+\definecolor{pale}{HTML}{EEF3F7}
+\hypersetup{colorlinks=true,linkcolor=navy,urlcolor=blue,citecolor=teal,
+ pdftitle={QEC Observatory: experiments, evidence and routing limits},pdfauthor={QEC Observatory project}}
+\urlstyle{tt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\tabcolsep}{5pt}
+\setcounter{tocdepth}{1}
+\renewcommand{\arraystretch}{1.18}
+\setlist[itemize]{leftmargin=*,itemsep=3pt,topsep=3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QEC OBSERVATORY / RESEARCH RECORD}
+\fancyhead[R]{\small\sffamily 23 November 2026}
+\fancyfoot[L]{\small\color{gray}Hardware, simulation and literature are identified separately.}
+\fancyfoot[R]{\thepage}
+\newcommand{\topic}[1]{\par\smallskip\textbf{\color{navy}#1}\par}
+\newcommand{\status}[1]{{\small\sffamily\color{teal}\textbf{EVIDENCE: #1}}\par}
+\newcommand{\record}[1]{\par{\footnotesize\color{gray}\textbf{Local record: }\path{#1}}\par}
+\newcommand{\finding}[1]{\par\begingroup\setlength{\fboxsep}{8pt}
+ \colorbox{pale}{\parbox{\dimexpr\linewidth-16pt\relax}{\textbf{Deduction. }#1}}\endgroup\par}
+\newcommand{\experiment}[3]{\clearpage\section{#1: #2}\status{#3}}
+\newcommand{\sketchcaption}[1]{\par{\small\color{gray}\textit{Sketch: #1}}\par\medskip}
+\tikzset{box/.style={draw=blue,rounded corners=3pt,fill=pale,align=center,
+ text width=2.75cm,minimum height=1.05cm,font=\small},
+ arrow/.style={-{Stealth[length=2mm]},thick,draw=blue},
+ data/.style={circle,draw=white,fill=blue,minimum size=6mm,inner sep=0pt},
+ anc/.style={rectangle,draw=white,fill=amber,minimum size=6mm,inner sep=0pt},
+ event/.style={circle,draw=red,fill=red!12,minimum size=6mm,inner sep=0pt}}
+\newcommand{\flow}[4]{\begin{center}\begin{tikzpicture}[node distance=7mm]
+ \node[box](a){#1};\node[box,right=of a](b){#2};\node[box,right=of b](c){#3};
+ \node[box,right=of c](d){#4};\draw[arrow](a)--(b);\draw[arrow](b)--(c);\draw[arrow](c)--(d);
+ \end{tikzpicture}\end{center}}
+\newcommand{\twoway}[4]{\begin{center}\begin{tikzpicture}[node distance=7mm]
+ \node[box](a){#1};\node[box,right=of a](b){#2};
+ \node[box,below=of a](c){#3};\node[box,right=of c](d){#4};
+ \draw[arrow](a)--(b);\draw[arrow](c)--(d);\end{tikzpicture}\end{center}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\vspace*{0.8in}
+{\Large\sffamily\color{teal}QEC OBSERVATORY}\par\vspace{0.25in}
+{\Huge\bfseries\color{navy}Experiments, evidence,\\and routing limits}\par\vspace{0.2in}
+{\Large A research record of surface-code memory,\\decoding and IBM Marrakesh experiments}\par
+\vspace{0.4in}
+\flow{Define a code\\and noise model}{Compile and\\validate}{Acquire or\\simulate shots}{Decode, audit\\and compare}
+\vspace{0.35in}
+\textbf{Reporting date:} 23 November 2026. Results recorded through 22 November; placement clarification added 23 November.
+
+\textbf{Purpose.} Document what was built, what was actually measured, what the saved results support, and which experiments can resolve the remaining limitations.
+
+\textbf{Central result.} Ancilla reuse makes a nominal distance-9 source circuit fit within 156 qubits. The tested Marrakesh implementations still have undetectable logical fault patterns involving five or fewer faults. Qubit count, ideal-circuit correctness, and fault-tolerant circuit distance are different requirements.
+
+\textbf{Coverage.} E01--E18 cover the recorded experimental families and platform work. Variants within a family share an explicitly labeled setup sketch and have separate result tables. H1--H6 give proposed tests, each with a sketch and a decision criterion. Sketches show mechanisms; they are not additional measurements.
+\vfill
+{\small This is a project report, not a claim of a fault-tolerant logical processor. Decoder-directed data recovery on IBM hardware has not yet been demonstrated in this project. All reported IBM decoding was performed locally after acquisition.}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\begingroup\setlength{\parskip}{0pt}\tableofcontents\endgroup
+\clearpage
+\pagenumbering{arabic}
+\section{What the evidence currently establishes}
+\status{SYNTHESIS OF SAVED RECORDS}
+\topic{Supported findings}
+\begin{enumerate}[leftmargin=*]
+\item The pipeline translates annotated Stim circuits into executable Qiskit circuits, validates ideal measurement-to-detector semantics, retrieves IBM shots, and compares classical decoders on saved data.
+\item Repeated syndrome measurements and resets run on IBM hardware. This alone is not active, decoder-directed correction of the data qubits.
+\item In controlled local simulation, correlated matching often reduces logical failures relative to ordinary matching, with additional decoding cost.
+\item The 1.2-million-shot ancilla comparison gives no general advantage for the tested randomized preparation schedules. Distance-3 pooled failure increased by 0.46 percentage points; the distance-5 interval includes zero.
+\item The standard surface-code interaction graph is poorly matched to the saved Marrakesh connectivity. A correct noiseless transpilation can introduce damaging correlated faults.
+\item Reducing CZ count, moving ancillas to higher-degree sites, and eliminating data-to-data SWAPs individually did not recover distance nine in the tested routes.
+\item Short-duration d3/d5 hardware points reveal rapid initial failure growth followed by saturation. Their decoded stationary per-round fits fail model checks.
+\end{enumerate}
+\topic{Claims the evidence does not support}
+We have not demonstrated distance-nine circuit protection on IBM, a surface-code threshold on IBM, a reliable IBM distance-suppression factor, a universal benefit from ancilla randomization, or real-time neural decoding on the QPU. Hardware syndromes do not reveal a unique physical X/Y/Z fault history.
+\begin{center}\begin{tikzpicture}[node distance=8mm]
+\node[box](n){Enough qubits?\\\textbf{Yes, with reuse}};
+\node[box,right=of n](i){Correct ideal circuit?\\\textbf{Validated samples}};
+\node[box,right=of i,draw=red](f){Distance preserved?\\\textbf{No: short witnesses}};
+\draw[arrow](n)--(i);\draw[arrow](i)--(f);
+\end{tikzpicture}\end{center}
+\sketchcaption{Three separate acceptance tests. Passing the first two does not imply the third. Ideal-shot validation is a consistency check, not a proof for all inputs or faults.}
+\topic{Evidence labels used throughout}
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Label & Meaning\\\midrule
+IBM hardware & Actual IBM measurement records, decoded locally.\\
+Local simulation & Samples generated by a specified model, not measured hardware faults.\\
+Fault audit & A deliberately constructed fault pattern and its propagated effect.\\
+External archive & Original authors' hardware/simulation records or supplied predictions.\\
+Literature & Published results, with their own devices and evaluation conditions.\\
+Proposal & An experiment or implementation not yet completed.\\\bottomrule
+\end{tabularx}
+\record{qec-pipeline/RUN-INVENTORY.md}
+
+\clearpage
+\section{Definitions, measurement model and uncertainty}
+For a rotated patch of odd distance $d$, the standard allocation is $d^2$ data qubits and $d^2-1$ check ancillas: $2d^2-1$ physical qubits if every check has a dedicated ancilla. Each round measures both X- and Z-type stabilizers. Logical X memory prepares and finally reads the logical X eigenstate; logical Z memory uses the Z eigenstate. Syndrome extraction is scheduled in rounds, not automatically after every algorithmic gate.
+
+Let $m_{i,t}$ denote the binary outcome of check $i$ in round $t$. A typical bulk detector is
+\begin{equation} D_{i,t}=m_{i,t}\oplus m_{i,t-1}.\label{eq:detector}\end{equation}
+Initial and final detectors have basis-dependent definitions, with final data readout included where appropriate. The implemented detector annotations determine the actual inputs; a rectangular reshape without boundary masks is unsafe.
+
+For shot $s$, let $o_s$ be its observed logical flip and $\widehat o_s$ the decoder's predicted flip. Then
+\begin{equation}
+ k=\sum_{s=1}^N\mathbf1[o_s\ne\widehat o_s],\qquad
+ \widehat P_{\mathrm{fail}}=k/N,\qquad
+ \widehat\rho_D=\frac{\sum_{s,j}D_{s,j}}{N n_D}.
+\end{equation}
+The detector fraction $\rho_D$ is neither physical gate error probability nor logical failure probability. A single fault may produce multiple events, and multiple faults may cancel events.
+
+Under a stationary parity-flip model, with preparation/readout amplitude $A$,
+\begin{equation}
+ P_{\mathrm{fail}}(r)=\frac{1-A(1-2e)^r}{2},\quad 0\le A\le1,\quad0\le e\le\tfrac12.
+ \label{eq:decay}
+\end{equation}
+Here $e$ is logical error per round (LER) conditional on the model. The 50\% asymptote reflects loss of initial logical-bit correlation. Individual observations can exceed 50\%. In the small-error regime only, $P(r)\approx(1-A)/2+Aer$; division by $r$ is generally not an LER estimator.
+
+Individual rates use Wilson intervals. With $\widehat p=k/N$ and $z=1.96$,
+\begin{equation}
+ \frac{\widehat p+z^2/(2N)\ \pm\ z\sqrt{\widehat p(1-\widehat p)/N+z^2/(4N^2)}}{1+z^2/N}.
+\end{equation}
+Randomized-minus-standard differences use the two arms' shot variances; these intervals omit drift and schedule-selection uncertainty. LER fits profile $A$ in the binomial likelihood and use a nominal likelihood-ratio cutoff of 3.84. Poor fit or boundary parameters limit that inference.
+
+\flow{Ancilla outcomes\\$m_{i,t}$}{Detector history\\$D_{i,t}$}{Predicted logical\\flip $\widehat o$}{Compare with\\observed flip $o$}
+\sketchcaption{The decoder sees measurements transformed into detector inputs. Final data measurements contribute boundary information; the answer label is used only for scoring.}
+
+\experiment{E01}{Pipeline and repetition-code validation}{LOCAL SIMULATION + IBM FEZ HARDWARE}
+\topic{Question and setup}
+Can the translation preserve measurement ordering, detector definitions, and logical-observable semantics? A five-qubit repetition circuit uses three data qubits, two ancillas, and three syndrome rounds. Local checks include noisy Stim samples and ideal Qiskit Aer replay. A d3/d5 repetition sweep used 10,000 shots per condition at 1/3/5 rounds.
+\begin{center}\begin{tikzpicture}[x=1.65cm,y=1cm]
+\foreach \x/\name in {0/d_0,1/a_0,2/d_1,3/a_1,4/d_2}{
+ \ifodd\x\node[anc](q\x)at(\x,0){};\else\node[data](q\x)at(\x,0){};\fi
+ \node at(\x,-.5){$\name$};}
+\foreach \a/\b in {0/1,1/2,2/3,3/4}\draw[thick,gray](q\a)--(q\b);
+\node[align=center]at(2,-1.3){Two parity checks repeated three times\\6 ancilla outcomes + 3 final data measurements};
+\end{tikzpicture}\end{center}
+\sketchcaption{Repetition code, not a full surface code: the two checks diagnose one error component.}
+\topic{Recorded IBM result}
+Job \texttt{dbllarl8mdtc73d6d5p0} on \texttt{ibm\_fez} produced 256 shots, nine measurement bits and eight detectors per shot. There were 126 fired detector entries out of 2,048 opportunities ($6.152\%$). Ordinary matching, correlated matching, exact DEM maximum likelihood, and always predicting no flip all had zero logical failures.
+
+The Wilson 95\% interval for $0/256$ is approximately $[0,1.48\%]$. Zero observed failures does not imply zero underlying error. The raw observable never flipped, so this sample cannot rank decoder accuracy.
+\topic{Timing and model limitation}
+Warm batch medians for ordinary matching, correlated matching, exact DEM lookup, and no correction were approximately 56, 128, 30.5 and 3.8 microseconds for all 256 shots. Build time is separate. The exact method has only $2^{8+1}=512$ detector/logical states here; its exponential cost prevents extrapolation to large patches. The weights used the assumed Stim model, not a fit to IBM noise.
+\finding{The end-to-end acquisition and decoding machinery works for this small case. Decoder superiority and fault-tolerant surface-code operation are not established.}
+\record{qec-pipeline/runs/ibm-decoder-comparison/report.md}
+
+\experiment{E02}{Distance-7 hardware shots and the 1\% decoder prior}{IBM MARRAKESH HARDWARE}
+\topic{Question and setup}
+Can a routed distance-7 source memory circuit retain useful logical information, and what changes when the shot count or decoder assumption changes? The seven-round Z-memory circuit has 49 data states, 48 ancillas, 385 measurements and 336 detector inputs per shot. It transpiled to 6,345 CZ gates and depth 1,525.
+\flow{Same compiled\\7-round circuit}{10 / 100 /\\1,000 shots}{Saved IBM\\measurements}{Ordinary and\\correlated matching}
+\sketchcaption{Increasing shots narrows uncertainty. It does not improve the circuit or make the decoder actively correct the data.}
+\begin{center}\small\begin{tabular}{@{}llrrrr@{}}\toprule
+Prior cohort & Shots & Raw failures & MWPM & Correlated & Detector fraction\\\midrule
+Original & 10 & 5 & 7 & 6 & --\\
+Original & 100 & 53 & 56 & 50 & --\\
+Original & 1,000 & 493 & 489 & 494 & 43.32\%\\\midrule
+$p=0.01$ & 10 & 4 & 6 & 6 & 44.82\%\\
+$p=0.01$ & 100 & 49 & 54 & 49 & 44.42\%\\
+$p=0.01$ & 1,000 & 489 & 485 & 506 & 44.79\%\\\bottomrule
+\end{tabular}\end{center}
+\topic{What $p=1\%$ means here}
+IBM's native noise was not set to 1\%. These were new hardware acquisitions of the same compiled circuit, decoded with a 1\% source-model prior. No intentional Pauli injection was used. Runs at different acquisition times may have different native noise.
+
+A separate d7, five-round pilot used ten shots per logical basis: X had six matching failures; Z had seven. This is too small and too different in duration to support a scaling fit.
+\finding{The seven-round routed experiment is near random logical outcomes at 1,000 shots. It gives no evidence of an ordinary/correlated decoder advantage or preserved distance seven. More shots chiefly improve precision around this poor operating point.}
+\record{qec-pipeline/runs/ibm-surface-d7-100shots/manifest.json}
+\record{qec-pipeline/runs/ibm-surface-d7-10-vs-100/report.md}
+
+\experiment{E03}{Controlled Stim sweeps and PyMatching variants}{LOCAL PAULI SIMULATION}
+\topic{Question and setup}
+Under a controlled model, do different decoder options change failures or speed? The original d7 sweep used both bases at 3/7/11 rounds, 10,000 shots per condition, with $p=0.005$, followed by a $p=0.01$ sweep. Packed and unpacked inputs were tested on identical saved shots.
+\twoway{Same saved\\detector rows}{Ordinary MWPM\\fast baseline}{Same saved\\detector rows}{Correlated matching\\additional inference}
+\sketchcaption{Accuracy comparison is paired on shots. Bit packing changes representation; correlation handling changes the decoder.}
+\begin{center}\begin{tabular}{@{}llrrr@{}}\toprule
+Model & Basis / rounds & Ordinary failures & Correlated failures & Shots\\\midrule
+$p=0.005$ & X / 7 & 131 & 68 & 10,000\\
+$p=0.005$ & Z / 7 & 99 & 55 & 10,000\\
+$p=0.01$ & X / 7 & 1,255 & 977 & 10,000\\
+$p=0.01$ & Z / 7 & 1,058 & 866 & 10,000\\\bottomrule
+\end{tabular}\end{center}
+At $p=0.005$, seven-round unpacked throughput was about 47.0 versus 16.8 thousand shots/s for X and 90.1 versus 32.0 thousand shots/s for Z, ordinary versus correlated. These are host-dependent warmed batch measurements, excluding setup and QPU latency. Packed/unpacked predictions agree within each algorithm.
+\topic{Larger parameter grid}
+The distance/basis/duration/shot-count grid comprised
+\[
+\{7,9,11\}\times\{X,Z\}\times\{5,10,15,20,25\}\times\{10,100,1000,10000\}.
+\]
+It contains 120 independently seeded runs and 333,300 simulated shots at generated-circuit $p=0.01$. Exploratory per-round fits using the 10,000-shot cohort gave means of 2.190\%, 2.174\% and 2.270\% at d7/d9/d11; this does not show monotonic suppression.
+\finding{Correlated matching improves several controlled-model rows at a speed cost. This result cannot be transferred directly to routed IBM circuits with unmodeled transport noise.}
+\record{qec-pipeline/runs/pymatching2-comparison/report.md}
+\record{qec-pipeline/runs/surface-d7-baseline/sweep/benchmark.json}
+
+\experiment{E04}{A local SI1000 training and test dataset}{LOCAL SIMULATION, PUBLISHED CIRCUITS}
+\topic{Question and setup}
+Can we create reproducible supervised data without representing it as the authors' original AlphaQubit samples? Twelve published SI1000 memory circuits cover d3/d5/d7, X/Z, and $p=0.001/0.003$, with rounds equal to distance. SI1000 is operation-dependent superconducting-inspired Pauli noise, not the earlier uniform generator renamed.
+\flow{12 pinned\\SI1000 circuits}{30,000 train\\per circuit}{10,000 validation\\per circuit}{10,000 test\\per circuit}
+\sketchcaption{Separately seeded streams give 600,000 total local shots. Test labels must remain held out during training and tuning.}
+\begin{center}\small\begin{tabular}{@{}llrrrr@{}}\toprule
+Distance / rounds & Basis & $p$ & Raw & MWPM & Correlated\\\midrule
+3 / 3 & X & .001 & 506 & 32 & 38\\
+3 / 3 & Z & .001 & 529 & 34 & 30\\
+5 / 5 & X & .001 & 1,206 & 10 & 10\\
+5 / 5 & Z & .001 & 1,150 & 13 & 9\\
+7 / 7 & X & .001 & 1,958 & 4 & 0\\
+7 / 7 & Z & .001 & 1,997 & 7 & 3\\
+7 / 7 & X & .003 & 4,024 & 189 & 105\\
+7 / 7 & Z & .003 & 3,911 & 171 & 97\\\bottomrule
+\end{tabular}\end{center}
+Each row scores 10,000 identical test shots. Zero failures still require an upper confidence bound. Distances use different durations, so the table is not a same-duration scaling comparison.
+\topic{Decoder input representation}
+The loader supplies ancilla measurements $[N,r,d^2-1]$, detector frames $[N,r+1,d^2-1]$, a presence mask and check coordinates. The extra frame handles final boundaries. Logical-flip labels are separate. All 36 split payloads passed checksum and shape checks; source circuits passed 64 ideal shots each.
+\finding{A verified local dataset is ready for a small neural-decoder baseline. It contains no leakage or analogue I/Q channels and is not the original authors' SI1000 sample release.}
+\record{qec-pipeline/runs/surface-d7-baseline/sweep/benchmark.json: local_datasets.si1000-v1}
+Published circuit archive: \url{https://doi.org/10.5281/zenodo.7487893}.
+
+\experiment{E05}{Original Sycamore and Pauli+ data acquisition}{EXTERNAL HARDWARE + EXTERNAL SIMULATION}
+\topic{Question and setup}
+Can we inspect original records without confusing hardware with simulated data or downloading multi-gigabyte shards unnecessarily?
+\begin{center}\begin{tikzpicture}[node distance=6mm]
+\node[box,text width=3.3cm](h){Sycamore ZIP\\Google hardware\\6.5 million surface-code shots};
+\node[box,text width=3.3cm,right=of h](p){Original Pauli+ prefix\\Authors' simulation\\256 d7 records};
+\node[box,text width=3.3cm,right=of p](s){Local SI1000\\Our simulation\\600,000 generated shots};
+\node[align=center,below=8mm of p]{Different measurement sources, noise models and input channels.};
+\end{tikzpicture}\end{center}
+\sketchcaption{Dataset provenance is part of the benchmark definition. The three sources are not interchangeable.}
+\topic{Sycamore archive}
+The 315,490,804-byte official ZIP passed its published MD5 and all ZIP CRC checks. It includes 130 surface-code configurations: four d3 patches and one d5 patch, two bases, thirteen odd durations from 1 to 25, and 50,000 shots per configuration. The 6.5 million shots are measured Google hardware data; archived decoder predictions can be rescored locally.
+\topic{Original d7 Pauli+ subset}
+A 6 MiB HTTP range response from test shard \texttt{00008} supplied the first 256 complete TFRecord examples. Frame length and payload checksums were verified. The detector, stabilizer measurement and companion leakage arrays have shape $(256,26,48)$; scoring labels use the first equivalent-logical measurement entry. The inspected duration is 25 rounds plus a final boundary.
+
+This is a contiguous prefix, useful for loading and schema checks; it is too small and not randomly sampled to establish rare-error accuracy. The full release contains about 11.9 TB. Original SI1000 raw samples were not located in that reviewed release; Pauli+ was not relabeled as SI1000.
+\finding{Original records are accessible and visualizable with preserved provenance. Pauli+ adds leakage and richer measurement information, so its benchmark should be reported separately from Pauli-only SI1000 and hardware.}
+\record{qec-pipeline/runs/pymatching2-comparison/comparison.json: literature_database.datasets}
+Sources: \url{https://doi.org/10.5281/zenodo.6804040}; \url{https://storage.googleapis.com/gdm-qec/README}.
+
+\experiment{E06}{Decoder comparisons and the literature registry}{ARCHIVED PREDICTIONS + LITERATURE + LOCAL BENCHMARKS}
+\topic{Question and setup}
+How do decoder families differ, and which comparisons have actually been executed? MWPM finds a low-weight graphlike explanation; correlated matching uses information linking mechanisms. Belief matching uses belief propagation to inform matching weights. Tensor-network decoding contracts a probabilistic representation to estimate logical-class likelihoods; cost depends on contraction and approximation choices. PyMatching 2 is an implementation of matching, not a different error-correcting code. See Refs.~\cite{pymatching,alpha}.
+\begin{center}\begin{tikzpicture}[node distance=5mm]
+\node[box](s){Same syndrome\\and scoring label};
+\node[box,right=12mm of s,yshift=12mm](m){Graph explanation\\MWPM / correlated};
+\node[box,right=12mm of s,yshift=-12mm](t){Class inference\\belief / tensor\\neural};
+\draw[arrow](s.east)--(m.west);\draw[arrow](s.east)--(t.west);
+\node[box,right=12mm of t,yshift=12mm](o){Predicted logical class\\and measured failures};
+\draw[arrow](m.east)--(o.west);\draw[arrow](t.east)--(o.west);
+\end{tikzpicture}\end{center}
+\sketchcaption{A conceptual comparison, not evidence that all implementations were rerun under a common fitted noise model.}
+\topic{Verified archive comparison}
+For d5 Z at 25 rounds, the same 50,000 Sycamore shots had 25,108 raw logical flips, 21,929 failures with archived PyMatching predictions, and 18,847 with archived tensor predictions. Tensor alone was correct on 11,844 shots; matching alone on 8,762. This paired accuracy comparison is valid for those supplied prediction files. The archive does not supply a new local runtime measurement or establish a common internal model for every decoder.
+\topic{Published per-round context}
+AlphaQubit reported $e_3=(2.901\pm0.023)\%$ and $e_5=(2.748\pm0.015)\%$, with suppression $\Lambda=1.056\pm0.010$. Those are the authors' results, not our IBM results. Our simpler archived tensor fits gave means of 3.062\% and 2.983\%; differences in fitting, aggregation and evaluation prevent treating them as a reproduction of the paper's estimates.
+
+The registry contains ten decoder/variant entries and seventeen scoped observations. AlphaQubit was not deployed. The requested independent reconstruction was statically reviewed; detached tensor copies and input remapping need repair and validation before training claims.
+\finding{The data support paired archived accuracy comparisons and local matching benchmarks. A fresh four-decoder, same-model, same-shot runtime benchmark remains work to complete; archived predictions cannot establish decoder speed.}
+\record{qec-pipeline/runs/pymatching2-comparison/comparison.json: literature_database}
+
+\experiment{E07}{Full-width transverse-field Ising dynamics}{IBM MARRAKESH HARDWARE, UNENCODED}
+\topic{Question and setup}
+Can a shallow application aligned with native connectivity use all 156 qubits? We implemented
+\begin{equation}
+ H=-J\sum_{(i,j)\in E}Z_iZ_j-h\sum_iX_i,\qquad J=1,\quad h=0.7,
+\end{equation}
+starting in the all-zero state, using one or two second-order product-formula steps. The graph uses all 176 native edges with no routing SWAPs. Each of five circuits has 1,000 shots.
+\begin{center}\begin{tikzpicture}[x=1.3cm,y=.8cm]
+\foreach\x in{0,1,2,3,4,5}\node[data](d\x)at(\x,0){};
+\foreach\a/\b in{0/1,1/2,2/3,3/4,4/5}\draw[thick](d\a)--node[above,font=\small]{$ZZ$}(d\b);
+\node[data](u)at(1,1.2){};\node[data](v)at(4,-1.2){};\draw[thick](u)--(d1);\draw[thick](v)--(d4);
+\node[align=left,font=\small]at(8,0){Native heavy-hex interactions\\+$X$ rotations on every site\\No logical encoding};
+\end{tikzpicture}\end{center}
+\sketchcaption{The application's interaction graph follows the hardware graph, avoiding the surface-code connectivity mismatch. The small graph is illustrative.}
+\begin{center}\small\begin{tabular}{@{}lrrrr@{}}\toprule
+Circuit & CZ & Ideal mean $Z$ & IBM mean $Z$ & Shot SE\\\midrule
+Readout control & 0 & 1.0000 & .9509 & .0007\\
+Field-only control & 0 & .4357 & .4373 & .0023\\
+$t=.4$, one step & 352 & .9358 & .8406 & .0014\\
+$t=.8$, one step & 352 & .8424 & .7396 & .0018\\
+$t=.8$, two steps & 704 & .8492 & .7325 & .0020\\\bottomrule
+\end{tabular}\end{center}
+\topic{Interpretation}
+The reference evaluates the same product-formula circuit using backward causal cones. It is not an exact reference for continuous-time evolution, so these data do not independently separate Trotter bias from hardware error. At $t=.8$, the deeper circuit is farther from its own magnetization reference despite using more steps. Shot standard errors account for within-shot correlations across sites, but omit calibration/systematic uncertainty.
+\finding{All 156 qubits can run a shallow, native-connectivity application. This is not a 156-qubit error-corrected computation or proof that a square-lattice surface code fits naturally.}
+Job \texttt{dbq9so7v5hds73dfm4i0}; 4 QPU seconds.
+\record{qec-pipeline/runs/ibm-surface-d7-100shots/manifest.json: ising_experiments.heavyhex-156-tfim}
+
+\experiment{E08}{Ancilla preparation randomization: pilot stages}{IBM MARRAKESH HARDWARE}
+\topic{Hypothesis}
+Changing the ancilla preparation frame while preserving the intended stabilizer measurement might reduce sensitivity to basis-dependent hardware noise. This is a change to the extraction implementation, not randomization of the stored logical X/Z memory basis.
+\twoway{Native reset\\$|0\rangle$}{Standard preparation,\\coupling and readout}{Native reset\\$|0\rangle$}{Seeded $|0\rangle/|+\rangle$ frames\\adapt coupling/readout}
+\sketchcaption{Reset still returns the ancilla to zero. A plus preparation requires additional rotations and a consistently transformed check circuit. Simply changing the state would measure the wrong observable.}
+\topic{Pilot design}
+The d3 pilot used X/Z memory at 3/5/7 rounds: 1,000 standard shots and four complementary randomized schedules of 250 shots each per condition. All thirty compiled circuits passed sixteen ideal replay shots. A separate allocation used 25,000 shots per arm \emph{per distance}, distributed over bases and durations, with eight complementary schedules.
+\begin{center}\small\begin{tabular}{@{}lrrl@{}}\toprule
+Stage & Standard failures & Randomized failures & Randomized minus standard\\\midrule
+d3 distributed budget & 10,312/25,000 & 10,688/25,000 & +1.50 pp [+.65,+2.36]\\
+d5 distributed budget & 12,059/25,000 & 12,227/25,000 & +.67 pp [-.20,+1.55]\\\bottomrule
+\end{tabular}\end{center}
+\topic{Randomness and confounding}
+Schedules are pseudorandom and seeded, compiled ahead of time, and repeated across their assigned shots. Complement pairing balances zero/plus choices at each ancilla-round position within the randomized arm. It does not create fresh random initialization every shot, remove added-gate noise, or eliminate native zero/one reset/readout bias. Different durations have separately drawn schedules.
+\finding{The pilots did not establish an improvement. The later 50,000-per-condition study is a distinct acquisition with a larger budget; it should not be conflated with these distributed-budget runs.}
+Jobs: \texttt{dbqcgrvv5hds73dfqn80}, \texttt{dbqdj19abdes73fo3620}, \texttt{dbqdj90k09pc73at2vdg}.
+\record{qec-pipeline/runs/ibm-surface-d7-100shots/manifest.json: ancilla_experiments}
+
+\experiment{E09}{The 1.2-million-shot ancilla comparison}{IBM MARRAKESH HARDWARE}
+\topic{Question and setup}
+At d3 and d5, compare standard versus randomized preparation in both logical bases at 3/5/7 rounds. Each arm has 50,000 shots per distance/basis/duration. The randomized arm has eight schedules of 6,250 shots: four draws and their complements. All arms use the same source decoder model with $p=0.005$ within the comparison.
+\flow{Distance 3 or 5\\X or Z memory}{Standard arm\\50,000 shots}{Randomized arm\\8 $\times$ 6,250}{Compare failures\\detector fraction}
+\sketchcaption{Two arms per condition; the arrows describe the analysis order, not sequential preparation of the same shot.}
+\begin{center}\small\begin{tabular}{@{}llrrrr@{}}\toprule
+$d$ & Basis & Rounds & Standard failures & Randomized failures & Difference (pp)\\\midrule
+3 & X & 3 & 22,770 & 22,771 & +.002\\
+3 & X & 5 & 24,514 & 24,490 & -.048\\
+3 & X & 7 & 24,731 & 24,913 & +.364\\
+3 & Z & 3 & 14,406 & 14,896 & +.980\\
+3 & Z & 5 & 19,464 & 19,764 & +.600\\
+3 & Z & 7 & 21,934 & 22,373 & +.878\\
+5 & X & 3 & 24,931 & 24,855 & -.152\\
+5 & X & 5 & 24,979 & 24,921 & -.116\\
+5 & X & 7 & 25,132 & 24,934 & -.396\\
+5 & Z & 3 & 22,336 & 22,761 & +.850\\
+5 & Z & 5 & 24,694 & 24,606 & -.176\\
+5 & Z & 7 & 24,807 & 24,902 & +.190\\\bottomrule
+\end{tabular}\end{center}
+\topic{Pooled findings and uncertainty}
+Across the six conditions per distance, d3 changes from 127,819 to 129,207 failures per 300,000 shots: $+0.46$ pp, approximate 95\% interval $[+0.21,+0.71]$ pp. At d5, 146,879 versus 146,979 gives $+0.03$ pp, interval $[-0.22,+0.29]$ pp. These summarize tested conditions; they are not universal effects across schedules or jobs.
+\finding{There is no evidence of a general benefit from this randomization procedure. Some conditions worsen, some improve slightly, and saturation near 50\% limits sensitivity. More shots do not remove routing or model bias.}
+Jobs \texttt{dbqe0b1abdes73fo41sg} (190 QPU s) and \texttt{dbqe0jhabdes73fo42kg} (200 QPU s).
+\record{output/ibm-ancilla-schedules.csv}
+
+\experiment{E10}{History, per-round fitting and schedule dependence}{REANALYSIS OF SAVED IBM SHOTS}
+\topic{Question}
+Can the observed failure curves distinguish preparation/readout effects from a repeatable logical decay rate? A history-aware decoder uses changes across rounds to help distinguish a transient measurement error from a persistent data error.
+\begin{center}\begin{tikzpicture}[x=1.9cm,y=.8cm]
+\foreach \x/\lab in {0/0,1/1,2/2,3/3}{
+ \node at(\x,1.7){round $\lab$};
+ \node[anc](a\x)at(\x,.8){};\node[anc](b\x)at(\x,0){};}
+\foreach\a/\b in{0/1,1/2,2/3}{\draw[arrow](a\a)--(a\b);\draw[arrow](b\a)--(b\b);}
+\node[event] at(1,.8){};\node[event] at(2,.8){};
+\node[box,text width=3cm](history)at(5,0.5){Use space-time patterns,\\including final boundary};
+\draw[arrow](a3.east)--(history.west);
+\end{tikzpicture}\end{center}
+\sketchcaption{Two events at the same check at adjacent boundaries can be consistent with a transient readout fault. This schematic illustrates ambiguity; it is not a unique reconstruction of hardware faults.}
+\topic{Reanalysis}
+All 1.2 million measurements were decoded again. Per-schedule scores reproduced aggregate failures. Under Eq.~\eqref{eq:decay}, d3 X fits gave 25.1\% [20.7,28.2]\% per round for standard and 26.3\% [22.0,28.3]\% for randomized. Intervals overlap and are conditional on the decay model and tested schedules.
+
+d3 Z and standard d5 Z show poor fit and $A=1$ boundaries. Randomized d5 Z also hits the amplitude boundary. d5 X is near 50\% at every duration, with per-round intervals spanning 0--50\%; its LER is unresolved.
+
+Schedule-level effects ranged from $-1.68$ to $+2.23$ pp. All comparisons within a condition share the same standard reference, so their error bars are correlated. Schedules are generated separately at each duration: joining points is a visual guide, not a longitudinal trajectory for a fixed randomized circuit.
+\finding{The available fits do not establish improved LER from randomization or suppression with distance. Reliable LER inference needs early-duration contrast, a stable extraction implementation, and model checks.}
+\record{experiments_data/ibm-ancilla-ler.png}
+\record{experiments_data/ibm-ancilla-schedule-effects.png}
+
+\experiment{E11}{Ancilla reuse feasibility and the d9 source schedule}{LOCAL COMPILATION + SOURCE FAULT CHECKS}
+\topic{Question and setup}
+Can repeated measurement/reset allow fewer physical ancillas than check measurements? A four-qubit repetition example reuses one ancilla for two checks. Reset and measurement-plus-conditional-X variants compiled locally; the plain reset variant passed ideal Aer tests with no fault and each single-data X fault. This was not a new IBM execution.
+\flow{Measure host\\check}{Measure ancilla\\and reset}{Prepare and measure\\boundary check}{Keep both check\\results separately}
+\sketchcaption{One physical ancilla measures two different stabilizers sequentially. Reuse saves a qubit but adds time and fault paths.}
+\topic{Distance-9 allocation}
+The standard rotated d9 source uses $81+80=161$ qubits. Our schedule retains 81 data states and retires five boundary-check ancillas, using 75 physical ancillas. Each retired weight-two check shares both data neighbors with a host check; the host measures its usual check, resets, and measures the assigned boundary check. All 80 check results are still acquired each round.
+\[
+ n_{\mathrm{physical}}=81+75=156,\qquad
+ n_{\mathrm{meas}}=9\cdot80+81=801,\qquad n_D=720.
+\]
+Classical record remapping preserves detector coordinates and logical readout. The earlier chosen source schedules had distance-nine modeled checks under the recorded projection analysis; later candidates must be validated independently.
+\topic{Connection constraint}
+An ancilla cannot directly measure arbitrary data elsewhere on the chip. The source construction deliberately chooses overlapping check supports. That overlap is logical; the resulting interactions still need a physical routing implementation on Marrakesh.
+\finding{Ancilla reuse solves the qubit-count deficit of five. It does not solve connectivity, cycle time, decoder-model mismatch, or circuit-level fault propagation.}
+\record{output/surface-d9-reuse-x.stim}
+\record{output/surface-d9-reuse-z.stim}
+\record{output/d9-ancilla-reuse-connections.json}
+
+\experiment{E12}{Marrakesh connectivity and calibration profiles}{SAVED IBM TARGET AND CALIBRATION DATA}
+\topic{Question and setup}
+How restrictive is the native graph, and what hardware noise information is available? The saved graph has 156 vertices, 176 undirected CZ edges (352 directed CouplingMap entries), maximum degree three, diameter 32, and mean shortest distance 12.64 over 12,090 unordered site pairs. Degree counts are 48 degree-three, 100 degree-two and eight degree-one sites.
+\begin{center}\begin{tikzpicture}[x=1.1cm,y=.85cm]
+\foreach\x in{0,1,2,3,4,5,6,7}\node[data](u\x)at(\x,1){};
+\foreach\x in{0,1,2,3,4,5,6,7}\node[data](v\x)at(\x,-1){};
+\foreach\a/\b in{0/1,1/2,2/3,3/4,4/5,5/6,6/7}{\draw[thick,gray](u\a)--(u\b);\draw[thick,gray](v\a)--(v\b);}
+\foreach\x in{1,5}{\node[anc](a\x)at(\x,0){};\draw[thick,gray](u\x)--(a\x)--(v\x);}
+\node[align=center]at(10,0){Few vertical connections\\Long routes can move\\many quantum states};
+\end{tikzpicture}\end{center}
+\sketchcaption{Illustrative heavy-hex corridor. This is a connectivity sketch, not a numbered physical patch. The exact CouplingMap is saved separately.}
+\topic{Path study}
+There are 6,048 site pairs with a unique shortest path, and up to 69 shortest alternatives for a pair. These are path counts, not an enumeration of all circuit routings. Operation ordering, current state placement, simultaneous gates, and fault constraints also matter.
+\topic{Calibration availability and limits}
+Saved Fez, Kingston and Marrakesh profiles include gate error/duration, per-site T1/T2 and readout error, and coupling edges. One-qubit SX error is included. These are provider estimates; they do not label the actual faults in a shot. Reset duration is available but reset error was missing in the saved profile.
+
+The November 12 Marrakesh snapshot contained eight 100\% SX error entries and three incomplete coherence entries. The stress simulation treated sentinel/missing values conservatively, making it an intentionally harsh model rather than a validated estimate of live performance. The graph was refreshed November 22 and matched; calibration values did change.
+\finding{Calibration-aware placement is feasible, but data quality, timestamp alignment and missing channels must be tracked. High degree alone is insufficient; the relevant object is the full time-dependent interaction schedule.}
+\record{experiments_data/marrakesh-qiskit-coupling-map.pdf}
+\record{output/d9-routed-layout-ranking.json: coupling_graph_study}
+
+\experiment{E13}{d9 routing search and calibrated stress simulations}{LOCAL ROUTING AUDITS + LOCAL NOISE SIMULATION}
+\topic{Question and setup}
+Do alternative reuse sets and compiler seeds reduce overhead enough to make the code useful? The initial route used 17,079 CZ gates per basis. A search selected reuse seed 2 and transpiler seed 42, reducing this to 14,001, approximately 18\% fewer gates. Its estimated duration was about 218 microseconds; this is a scheduling estimate, not measured cycle time.
+\flow{Reuse and\\placement candidates}{Compile native\\Marrakesh routes}{Audit X/Z\\fault patterns}{50,000 simulated\\shots per basis}
+\sketchcaption{A candidate must pass separate geometry, ideal-circuit, fault-distance and noisy-performance checks. Gate count is only one ranking dimension.}
+\topic{Fault search and further ancillas}
+The selected routed circuits still admit five-fault logical witnesses. Six additional reuse sets (seeds 8--13) and the seed-2 baseline all admit five-fault witnesses in both bases. Seed 2 ranked first by CZ count; seed 9 was close at 14,007. These are upper bounds on routed circuit distance, not exact distances.
+\begin{center}\small\begin{tabular}{@{}llrrr@{}}\toprule
+Simulation cohort & Basis & Raw failures & Decoded failures & Detector fraction\\\midrule
+Selected optimized & X & 24,914 & 25,073 & 45.55\%\\
+Selected optimized & Z & 24,804 & 25,117 & 45.29\%\\
+Independent ranked & X & 25,096 & 25,113 & 45.54\%\\
+Independent ranked & Z & 24,964 & 25,153 & 45.29\%\\\bottomrule
+\end{tabular}\end{center}
+Each row uses 50,000 simulated shots, nine rounds, and the saved November 12 calibration-derived stress model. PyMatching uses a 1\% source prior, omitting many routed mechanisms. Reset is ideal apart from timing, and leakage is not fully modeled. The cohorts are separate draws and are not additional IBM shots.
+\finding{Gate-count optimization improves resource cost but did not restore fault distance or useful memory in this stress model. One duration supports a failure probability per shot, not an independent LER fit.}
+\record{output/d9-layout-search.json}
+\record{output/d9-marrakesh-ranked-simulation-x.json}
+\record{output/d9-marrakesh-ranked-simulation-z.json}
+
+\experiment{E14}{Tracing five-fault logical errors}{NATIVE CLIFFORD FAULT AUDIT}
+\topic{Question and definition}
+Which native fault combinations bypass all detector checks? A fault is an error at one modeled operation location, possibly acting on two qubits. It is not equivalent to one bad final data bit. A fault can spread, and different faults can cancel detector events.
+\begin{center}\begin{tikzpicture}[x=1.65cm,y=1cm]
+\foreach\x in{0,1,2,3,4,5}\node[event](e\x)at(\x,0){};
+\foreach\a/\b/\n in{0/1/1,1/2/2,2/3/3,3/4/4,4/5/5}
+ \draw[thick,red](e\a)--node[above]{$f_{\n}$}(e\b);
+\node[align=center]at(2.5,-1){Interior endpoints cancel in pairs.\\Boundary endpoints have no recorded detector.};
+\node[align=center,text=red]at(2.5,1){Combined logical class is nontrivial};
+\end{tikzpicture}\end{center}
+\sketchcaption{Conceptual matching-chain picture with boundary endpoints. The saved trace gives the actual detector IDs and Pauli propagation, rather than relying on this cartoon.}
+Writing each fault's detector signature as a binary column of $H_D$ and logical signature as a column of $H_L$, an undetectable logical pattern satisfies
+\begin{equation}
+ H_D f=0,\qquad H_L f\ne0,\qquad |f|=5.
+ \label{eq:witness}
+\end{equation}
+Therefore $d_{\mathrm{circuit}}\le5$ under that fault model. A witness does not prove the minimum is exactly five. A distance-nine ideal code can correct up to four arbitrary data errors with suitable decoding; its undetectable data-error string has weight nine. A decoder failing on some five-fault patterns alone would not disprove distance nine. Our obstruction is the stronger statement: a five-fault pattern has zero detector signature and a nontrivial logical effect. Circuit faults can create correlated data errors and invalidate the analogous nine-fault protection.
+\topic{Saved native-circuit example}
+In the older X-memory route, Z on physical 106 after ISA instruction 983 (SX) becomes Y after SX at 986. CZ$(106,105)$ at 987 produces $Y_{106}Z_{105}$. Subsequent propagation flips final source-data readouts 47 and 49. This illustrates
+\[
+ \operatorname{CZ}_{ab}X_a\operatorname{CZ}_{ab}=X_aZ_b,
+ \qquad \operatorname{CZ}_{ab}Z_a\operatorname{CZ}_{ab}=Z_a.
+\]
+All five inserted faults together gave zero detectors and a logical flip in 64 ideal Stim replay shots per basis. These are deliberately injected audit faults, not identified historical IBM fault events.
+\finding{The routed circuit has a structural short logical-fault mechanism. Improving decoder accuracy cannot distinguish two physically allowed histories with identical detector inputs but different logical outcomes with certainty. It can only choose the more likely class.}
+\record{output/d9-five-fault-trace.json}
+
+\experiment{E15}{Degree-aware placement, extraction order and transport}{LOCAL COMPILATION + FAULT AUDITS}
+\topic{Hypotheses tested}
+Placing ancillas on degree-three sites, choosing different reused checks, reversing extraction layers, or avoiding data-to-data SWAPs might remove the short logical patterns.
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule
+Placement & Degree-3 ancillas & Degree-3 reuse hosts & CZ / X,Z witnesses\\\midrule
+Baseline & 20 & 2 & 14,001 / 5,5\\
+Prioritize hosts & 22 & 5 & 14,073 / 5,5\\
+Prioritize ancillas & 48 & 4 & 14,244 / 5,5\\
+Both priorities & 48 & 5 & 14,490 / 5,5\\\bottomrule
+\end{tabular}\end{center}
+\topic{Calibration-aware extraction candidates}
+Using the fixed November 12 profile, reuse seed 14 with order 0123 gave 16,233 CZ and five-fault routed witnesses in both bases; seed 15 with order 3210 gave 17,964 and five-fault witnesses. Their source graphlike witnesses have size nine. Seed 16/order 0213 already has source witnesses of five and routed witnesses of four, so it was rejected. A deterministic detector model alone does not establish source distance.
+\twoway{Degree-3 sites\\and calibrated paths}{Different placement\\same 5-fault obstruction}{No data--data\\SWAPs}{Ancilla transport\\still admits 5 faults}
+\sketchcaption{Two tested interventions. Both change routing resources, but neither removes every fault propagation channel.}
+\topic{Instrumented state tracking}
+A separate recompilation records native synthesis per routed operation and follows source states through every SWAP. Each basis has 13,899 CZ and 3,769 SWAPs, including 962 data-to-data SWAPs. All five Z-memory witness locations lie inside data-to-data SWAP decompositions. The X witness includes both ancilla/data and data/data SWAPs. These are new instrumented circuits, not a unique reconstruction of old optimized pulse provenance.
+
+An ancilla-only transport router restores the placement after each interaction and has zero data-to-data SWAPs. It still has five-fault witnesses in both bases and costs 40,824 CZ. Ancilla/data transport and hook orientation remain important.
+\finding{Every tested intervention failed to recover distance nine. This does not prove recovery is impossible; it rejects these particular layouts and schedules as certified d9 implementations.}
+\record{output/d9-routing-provenance.json}
+\record{output/d9-calibration-extraction-results.json}
+\record{output/d9-ancilla-shuttle-results.json}
+
+\experiment{E16}{Short-duration d3/d5 hardware memory baseline}{IBM MARRAKESH HARDWARE, 22 NOVEMBER}
+\topic{Question and setup}
+Can shorter durations and cleaner placement constrain the early failure and preparation/readout contribution? A fresh November 22 calibration was used to select sites, rejecting readout error above 8\%, SX above 1\%, CZ above 4\%, incomplete coherence data and disconnected filtered components. Twenty X/Z memory circuits span d3/d5 and 1/2/3/5/7 rounds; four physical controls use initial data sites.
+\flow{Current calibration\\and placement}{1 / 2 / 3 / 5 / 7\\syndrome rounds}{1,000 shots\\each circuit}{Raw and decoded\\failure fractions}
+\sketchcaption{The 24-circuit pilot has 24,000 total shots, randomized publication order, initialization enabled and gate/readout twirling disabled.}
+\begin{center}\begin{tabular}{@{}lrrrrr@{}}\toprule
+Memory & $r=1$ & $r=2$ & $r=3$ & $r=5$ & $r=7$\\\midrule
+d3 X & 199 & 408 & 449 & 481 & 501\\
+d3 Z & 105 & 319 & 361 & 442 & 512\\
+d5 X & 380 & 509 & 482 & 522 & 520\\
+d5 Z & 153 & 375 & 466 & 516 & 512\\\bottomrule
+\end{tabular}\end{center}
+Each entry is decoded failures out of 1,000 hardware shots. The d3 seven-round cost fell from 642 to 606 CZ; d5 increased from 2,549 to 2,822. Source d3/d5 fault audits give routed witnesses of two/three faults, respectively. No nominal routed distance is claimed.
+
+Physical control mean wrong-outcome rates are 1.69\%, 1.66\%, 1.44\%, 1.31\% for d3 X/Z and d5 X/Z. Individual d5 sites reach 13.6\%. Controls probe initial sites, not the complete encoded-memory SPAM process or final routed sites.
+
+All four decoded decay fits hit $A=1$ and have approximate goodness-of-fit $p<.05$. Diagnostic fitted $e$ values are 24.3\%, 16.7\%, 39.2\% and 22.4\% per round; \textbf{they are not reliable stationary LER estimates}. Each duration is independently transpiled, so changing rounds may also change the routing pattern. The decoder still uses the source DEM at $p=.005$.
+\finding{Shorter circuits reveal useful early contrast, but the baseline still lacks preserved fault distance and an adequate routed decoder model. Cleaner calibrated sites did not by themselves yield a reliable LER.}
+Job \texttt{dc1jj5eq4uuc73a415h0}, 10 QPU seconds; all 24 circuits passed 16 ideal Aer shots before submission.
+\record{output/ibm-clean-memory-hardware.json}
+
+\clearpage
+\subsection*{E16 evidence plot: measured failures and diagnostic fits}
+\addcontentsline{toc}{subsection}{E16 evidence plot: measured failures and diagnostic fits}
+\begin{center}\includegraphics[width=\linewidth]{../../experiments_data/ibm-short-memory-hardware-results.png}\end{center}
+\topic{How to read this plot}
+Blue circles are decoded hardware failure fractions; gray triangles are raw logical flips. Error bars are Wilson 95\% intervals. Lines connecting measured points are guides. Dashed curves are the constrained decay model, not additional observations. All four decoded fits are explicitly marked unreliable because of model mismatch and boundary estimates.
+
+These are failures of the final logical observable, not detected physical-fault counts. More than 50\% failures can occur through sampling or systematic decoder mismatch. The plotted native-noise operating point is not set by the source DEM's $p=.005$ parameter.
+\topic{What would improve this experiment}
+Preserve a common extraction/routing prefix across durations, measure controls at the relevant final sites, model routing faults in the decoder, and verify fault-distance preservation before increasing shots. Hardware drift, circuit changes and model error cannot be removed by shot-noise intervals alone.
+
+\experiment{E17}{The actual d3 patch versus its Marrakesh mapping}{SOURCE/HARDWARE INTERACTION AUDIT, 23 NOVEMBER}
+\topic{Correction to the earlier placement picture}
+The previous blue/orange drawing showed initial state assignments on hardware sites. It did not show every required stabilizer interaction and should not be read as a native, directly connected surface-code patch. A data qubit need not be adjacent to every required ancilla at its initial location when the circuit relies on routing.
+\begin{center}\includegraphics[width=\linewidth]{../../experiments_data/d3-marrakesh-required-vs-native.pdf}\end{center}
+\sketchcaption{Left: the actual d3 source interaction graph, labeled with initial IBM physical IDs. Right: the same required pairs overlaid on hardware. Green pairs are native; red dashed pairs require routing and are not native connections or specified routing paths.}
+The d3 source has nine data states and eight check ancillas. There are 24 distinct required check/data interaction pairs; only eight are directly connected initially. For example, the Z check at physical 26 needs data states initially at 24, 23, 25 and 27; only 25 and 27 are its direct neighbors.
+
+The d5 source has 25 data states and 24 checks, with 80 required pairs; only 27 are adjacent in its initial placement. Physical proximity on a drawing does not create a coupler.
+\finding{A static, direct embedding of the standard one-ancilla-per-check d3 interaction graph is impossible in the saved Marrakesh graph: a weight-four check needs four distinct data neighbors, while each hardware site has degree at most three. Extra routing, bridges or a modified extraction/code architecture are necessary. This degree argument does not rule out all fault-tolerant implementations.}
+\record{experiments_data/d3-marrakesh-placement-audit.json}
+
+\clearpage
+\subsection*{E17 evidence: actual native gates of the submitted d3 circuit}
+\addcontentsline{toc}{subsection}{E17 evidence: actual native gates of the submitted d3 circuit}
+\begin{center}\includegraphics[width=\linewidth]{../../experiments_data/d3-marrakesh-actual-native-cz.pdf}\end{center}
+This graph is read from the exact submitted one-round d3 Z-memory QPY, \texttt{clean-memory-d3-z-r1.qpy}. It contains 66 CZ gates over seventeen distinct native edges. Edge labels count CZ uses. Node roles refer only to the initial state assignment; the circuit moves states.
+\begin{center}\small\begin{tabular}{@{}lll@{}}\toprule
+Initial check site/type & Required initial data sites & Direct initial data sites\\\midrule
+16 / X & 24, 23 & 23\\
+26 / Z & 24, 23, 25, 27 & 25, 27\\
+5 / X & 23, 3, 27, 6 & 6\\
+4 / Z & 3, 6 & 3\\
+17 / Z & 25, 28 & none\\
+7 / X & 25, 27, 28, 8 & 8\\
+10 / Z & 27, 6, 8, 11 & 11\\
+9 / X & 8, 11 & 8\\\bottomrule
+\end{tabular}\end{center}
+The eight direct entries do not imply only eight interactions are executed. The transpiler moves states so the remaining checks can also be performed on native edges. IBM's layout stage assigns source states to sites; routing inserts state movements to satisfy connectivity~\cite{ibmtranspile}.
+\topic{Initial data states in abstract grid order}
+\[
+\text{d3:}\quad\begin{pmatrix}24&23&3\\25&27&6\\28&8&11\end{pmatrix},\qquad
+\text{d5:}\quad\begin{pmatrix}
+63&65&108&105&100\\68&84&88&103&101\\66&86&107&106&122\\91&69&90&126&124\\93&112&109&129&137
+\end{pmatrix}.
+\]
+These matrices describe source-grid positions, not direct hardware connections. The numbers remain physical site IDs; what changes during SWAP routing is the state occupying a site.
+
+\experiment{E18}{Observatory capabilities and visualization semantics}{IMPLEMENTED LOCAL PLATFORM}
+\topic{What has been built}
+The local app groups hardware and simulation runs, supports names and timestamps, pulls saved-job data and available IBM calibration/job metrics, and compares detector activity and logical outcomes. It loads the Sycamore archive and original Pauli+ subset. Shot replay distinguishes measured events from decoder-predicted corrections.
+\twoway{Hardware shot\\measured outcomes/events}{Predicted correction\\plausible explanation}{Noisy local simulation\\known injected fault frame}{Compare truth, prediction\\and residual logical class}
+\sketchcaption{Hardware replay and simulation truth are different views. A purple predicted correction is not an observed physical error.}
+\topic{Regular QEC view}
+The pedagogical view offers rotated planar, unrotated planar and toric grids. It injects per-round data Pauli noise, performs ideal checks and recovery, and visualizes before/after stages. That model excludes gate, ancilla, readout and feedback-latency noise. It must not be used as a calibrated IBM benchmark. A torus is a separate periodic-code example, not the boundary conditions of our planar IBM memory circuits.
+
+The earlier TQEC visualization is outside the current research scope. A three-dimensional diagram by itself does not establish a compiled logical operation, circuit distance, or hardware experiment.
+\topic{Reproducibility and deployment status}
+The private \texttt{qec-decoder} repository was created, cloned, and its earlier demo booted in \texttt{qiskit-env}. Later local routing studies and the November 22 baseline artifacts have not been pushed. The pipeline suite recorded 38 passing tests; individual experiment records retain versions, seeds, measurements and circuit hashes where available.
+\finding{The platform is useful for exposing the gap between ideal code geometry, actual hardware routing, and decoded performance. Its purpose is to support reproducible tests of scaling, not to infer unobserved hardware fault histories from syndromes alone.}
+\record{qec-pipeline/compare_hardware_shots.py}
+\record{qec-pipeline/RUN-INVENTORY.md}
+
+\clearpage
+\section{Why the distance-9 implementation is not working yet}
+\topic{1. Fitting the register is not preserving distance}
+The allocation $81+75=156$ retains all data states and reuses five ancillas. It does not provide the square-lattice connectivity assumed by a direct standard extraction circuit. The saved hardware graph cannot directly embed a four-neighbor check at one fixed site.
+\topic{2. Routing changes the fault-propagation structure}
+A remote check needs state movement and additional native operations. Ideal equivalence preserves the intended noiseless unitary and measurements, but a fault occurring during a SWAP decomposition can spread to more than one data state. Ancilla reuse adds sequential interactions and reset boundaries; its fault paths need to be included explicitly.
+\topic{3. Short logical witnesses prove the lost protection}
+The fault model includes native CZ/SX/reset/readout mechanisms. We found patterns satisfying Eq.~\eqref{eq:witness} with five faults in many routes and four in a weakened extraction variant. This proves a distance-nine claim false for those modeled circuits even if the decoder is improved. Fault-search upper bounds are not lower-bound certification.
+\topic{4. Gate count and calibration optimize different objectives}
+Fewer CZ gates can reduce average exposure while leaving one particularly harmful correlated pathway. Better-calibrated sites can reduce expected error probability without eliminating a short logical pattern. Conversely, eliminating data/data transport increased cost sharply and still left ancilla/data transport faults.
+\topic{5. Our decoder prior is incomplete}
+The source DEM does not capture the full compiled routing noise. Near-50\% simulated and hardware outcomes also depend on noise-model choices, bad-site sentinels and duration. We cannot attribute every failure to the five-fault witness or claim its hardware frequency from the audit. Improving the DEM can help accuracy but cannot recover missing circuit distance.
+\flow{Correct d9\\source geometry}{Marrakesh routing\\and extra fault paths}{5 faults, zero events\\logical outcome flips}{Reject current route\\as protected d9}
+\sketchcaption{The obstruction is established for tested implementations, not an impossibility theorem for all reuse-based surface-code schemes.}
+\finding{We have a qubit-count-feasible d9 source and several executable compilations. We do not yet have a fault-distance-preserving d9 memory circuit for Marrakesh. The next acceptance criterion is removal of the known short witnesses followed by a credible lower-bound check, not merely another gate-count minimum.}
+
+\clearpage
+\section{Next hypotheses and decision criteria}
+\subsection{H1: co-design extraction and transport to preserve circuit distance}
+\status{PROPOSED}
+\flow{Track all state\\movements}{Constrain hooks\\and transport spread}{Replay known\\short witnesses}{Search and certify\\both logical bases}
+\sketchcaption{A candidate must suppress the mechanism, not only make its original gate index disappear.}
+Test routing that limits correlated propagation along logical strings, with extraction ordering and ancilla reset modeled together. Preserve source check semantics, regenerate the complete fault model, and independently audit X and Z. Rank by the shortest verified witness, then duration and calibrated exposure. A failed heuristic search for a short witness alone is not proof of distance nine.
+
+\subsection{H2: a routed calibration-aware DEM improves prediction accuracy}
+\status{PROPOSED}
+\flow{Native gates and\\time-stamped profile}{Routed noise model\\and detector support}{Fit on training\\shots only}{Score held-out shots\\against source DEM}
+\sketchcaption{Compare two models on the same held-out measurements and keep label information out of fitting.}
+Include calibrated gate/readout mechanisms and documented idle/reset approximations. Fit detector statistics on separate jobs or blocks; evaluate ordinary/correlated decoding on identical held-out records. Report paired logical disagreements and calibration sensitivity. Improvement would support a better decoder prior, not prove restoration of circuit distance.
+
+\subsection{H3: short, prefix-consistent memories can identify SPAM and decay}
+\status{PROPOSED}
+\flow{Shared extraction\\and routing prefix}{Controls and short\\1/2/3-round cases}{Extend duration\\without rerouting}{Fit $A,e$ and test\\lack of fit}
+\sketchcaption{Vary storage duration while controlling implementation changes as far as possible.}
+Use final-site-aware controls, interleaved acquisition blocks, and both logical bases. Proceed to a distance-suppression claim only if per-distance models fit and intervals are informative. Longer runs near saturation add little information about the decay slope.
+
+\clearpage
+\subsection{H4: targeted ancilla frames outperform arbitrary randomization}
+\status{PROPOSED; PREVIOUS RANDOMIZED ARMS SHOW NO GENERAL BENEFIT}
+\twoway{Calibrated reset/readout\\asymmetry on chosen sites}{Targeted frame policy\\fixed before evaluation}{Standard and balanced\\randomized controls}{Matched sites, gate cost\\and held-out jobs}
+\sketchcaption{Separate a basis-dependent physical mechanism from a generic randomization claim.}
+Measure reset/measurement asymmetry and added-rotation cost separately. Predefine a site-specific policy and compare it with both standard and complementary randomized schedules in independently acquired blocks. Report condition-specific effects with drift and schedule variance; do not choose the best schedule on the test data.
+
+\subsection{H5: a small causal neural decoder learns useful history}
+\status{PROPOSED; ALPHAQUBIT NOT DEPLOYED}
+\flow{Current detector frame\\+ boundary mask}{Recurrent hidden state\\from past rounds}{Logical-class\\prediction}{Held-out paired\\accuracy and latency}
+\sketchcaption{No future rounds, actual fault labels, or final answer labels enter the causal state update. Final-readout boundary information enters only when available.}
+Start with the verified local SI1000 split, verify gradient flow, overfit a tiny batch, then compare with ordinary/correlated matching. Hardware adaptation needs acquisition-aware held-out splits. Measure build time, batch throughput, single-shot latency and per-round causal latency separately. Real IBM feedback integration is a further experiment.
+
+\subsection{H6: a controlled scaling experiment can measure suppression}
+\status{PROPOSED}
+\flow{Same noise definition\\and logical basis}{Matched durations\\and multiple patches}{Reliable $e_d$\\with uncertainty}{Estimate $\Lambda$\\and test robustness}
+\sketchcaption{A scaling claim compares like with like, not one hardware point against a different simulation model.}
+For adjacent odd distances define $\Lambda_{d,d+2}=e_d/e_{d+2}$. Below-threshold scaling is often summarized by $e_d\approx C\Lambda^{-(d+1)/2}$ under controlled assumptions. Neither the IBM pilots nor saturated d9 stress simulations currently establish that regime. Twenty-five rounds is a study choice, not a requirement: select durations that constrain the decay before saturation and reveal temporal nonstationarity.
+
+\clearpage
+\appendix
+\section{Experiment and evidence index}
+The canonical project inventory is \path{qec-pipeline/RUN-INVENTORY.md}. This report summarizes experiment families; individual schedules and seeds remain in their manifests. No additional QPU jobs were submitted while writing this report.
+\begin{longtable}{@{}p{.07\linewidth}p{.35\linewidth}p{.49\linewidth}@{}}
+\toprule ID & Experiment family & Principal evidence\\\midrule\endhead
+E01 & Repetition translation and IBM shot replay & \path{runs/ibm-decoder-comparison/report.md}\\
+E02 & d7 hardware and decoder-prior reruns & \path{runs/ibm-surface-d7-100shots/manifest.json}\\
+E03 & Stim sweeps and matching options & \path{runs/pymatching2-comparison/report.md}; sweep benchmark\\
+E04 & Local SI1000 generation & sweep JSON: \texttt{local\_datasets.si1000-v1}\\
+E05 & Sycamore and original Pauli+ loading & literature JSON: \texttt{datasets}\\
+E06 & Decoder comparison and registry & literature JSON; Sycamore supplied prediction files\\
+E07 & Full-width Ising dynamics & hardware manifest: \texttt{ising\_experiments}\\
+E08 & Ancilla pilot and distributed budget & hardware manifest: \texttt{ancilla\_experiments}\\
+E09 & 50,000 shots per arm/condition & same manifest, per-condition d3/d5 keys\\
+E10 & Schedule and LER reanalysis & \path{output/ibm-ancilla-schedules.csv}\\
+E11 & Ancilla reuse and d9 source & \path{output/surface-d9-reuse-x.stim} and Z counterpart\\
+E12 & Coupling graph and calibration & \path{output/ibm_marrakesh-calibration.json}; ranking JSON\\
+E13 & Routing rankings and stress simulation & d9 layout/ranking and simulation JSON files\\
+E14 & Five-fault gate-level tracing & \path{output/d9-five-fault-trace.json}\\
+E15 & Degree, order and transport variants & provenance, extraction and shuttle JSON files\\
+E16 & Short-duration hardware baseline & \path{output/ibm-clean-memory-hardware.json}\\
+E17 & Corrected d3 interaction/native graph & \path{experiments_data/d3-marrakesh-placement-audit.json}\\
+E18 & Local observatory and visualization & \path{qec-pipeline/compare_hardware_shots.py}\\\bottomrule
+\end{longtable}
+Paths beginning with \texttt{runs/} above are relative to \texttt{qec-pipeline/}. The literature JSON is \path{qec-pipeline/runs/pymatching2-comparison/comparison.json}. The sweep JSON is \path{qec-pipeline/runs/surface-d7-baseline/sweep/benchmark.json}.
+
+
+\clearpage
+\section{Exact fault locations in the instrumented d9 recompilation}
+\status{LOCAL CLIFFORD FAULT AUDIT}
+This table belongs to the separately instrumented 13,899-CZ recompilation, not the older 14,001-CZ optimized circuit. ISA indices are zero-based. A fault is inserted after the listed native instruction. Pauli subscripts and SWAP pairs are physical sites at that time; final-data IDs refer to source data states. Every listed native operation lies inside the indicated routed SWAP decomposition.
+
+\begin{center}\scriptsize
+\begin{tabular}{@{}llllll@{}}\toprule
+Fault & Gate / ISA index & Inserted Pauli & SWAP pair & Detector IDs & Final data flips\\\midrule
+X1 & SX / 1041 & $Z_{106}$ & 106,105 & 16,26 & 47,49 \\
+X2 & SX / 2160 & $Z_{109}$ & 118,109 & 16,63 & 43,45 \\
+X3 & SX / 930 & $Z_{82}$ & 83,82 & 26,31 & 51 \\
+X4 & SX / 1018 & $Z_{103}$ & 103,104 & 31 & 34,36 \\
+X5 & CZ / 4712 & $Z_{111} Z_{112}$ & 111,112 & 63 & 60,77 \\
+Z1 & CZ / 8385 & $Z_{133} Z_{119}$ & 133,119 & 55,73 & 41,60 \\
+Z2 & SX / 3458 & $X_{150}$ & 150,149 & 55 & 5,24 \\
+Z3 & CZ / 9623 & $X_{92}$ & 92,93 & 73,160 & 79 \\
+Z4 & CZ / 15937 & $Z_{94} Z_{95}$ & 94,95 & 160,178 & 96,115 \\
+Z5 & CZ / 15771 & $Z_{72} Z_{71}$ & 72,71 & 178 & 134,153 \\
+\bottomrule\end{tabular}\end{center}
+For X memory the detector endpoint sets are
+\[
+\{16,26\},\ \{16,63\},\ \{26,31\},\ \{31\},\ \{63\}.
+\]
+Every detector ID occurs twice, so their XOR is empty. For Z memory the sets are
+\[
+\{55,73\},\ \{55\},\ \{73,160\},\ \{160,178\},\ \{178\},
+\]
+which likewise cancel. The combined logical observable flips in each basis. Four X faults affect pairs of final data readouts and one affects a single readout; the five faults collectively affect nine data readouts. The Z trace has the same pair/single pattern. Detector cancellation and the logical flip are verified by propagation, not inferred solely from counting final readout flips.
+
+\begin{center}\begin{tikzpicture}[node distance=8mm]
+\node[box](a){Five allowed native\\fault locations};
+\node[box,right=of a](b){Detector signatures\\XOR to zero};
+\node[box,right=of b,draw=red](c){Logical signatures\\XOR to one};
+\draw[arrow](a)--(b);\draw[arrow](b)--(c);
+\end{tikzpicture}\end{center}
+\sketchcaption{An explicit ambiguity in the measured detector record: the no-fault and five-fault histories have different logical outcomes despite the same zero detector vector.}
+\record{output/d9-routing-provenance.json}
+
+\clearpage
+\section{IBM job index and reproducibility notes}
+\begin{longtable}{@{}p{.46\linewidth}p{.48\linewidth}@{}}\toprule
+Experiment & IBM job ID\\\midrule\endhead
+Five-qubit repetition, 256 shots & \texttt{dbllarl8mdtc73d6d5p0}\\
+d7 seven-round, 10 shots & \texttt{dbmbrgt8ft8s738uj9ag}\\
+d7 seven-round, 100 shots & \texttt{dbmcdbu74qds73ds2410}\\
+d7 seven-round, 1,000 shots & \texttt{dbmcp6l8mdtc73d7o9rg}\\
+d7 1\% prior, 10 shots & \texttt{dbp684oqtr0c738dqr30}\\
+d7 1\% prior, 100 shots & \texttt{dbp688tt7fqc7388r5i0}\\
+d7 1\% prior, 1,000 shots & \texttt{dbp68ctt7fqc7388r5m0}\\
+d7 five-round, ten per basis & \texttt{dbq70egqtr0c738fei4g}\\
+156-qubit Ising & \texttt{dbq9so7v5hds73dfm4i0}\\
+d3 ancilla pilot & \texttt{dbqcgrvv5hds73dfqn80}\\
+d3 distributed-budget ancilla & \texttt{dbqdj19abdes73fo3620}\\
+d5 distributed-budget ancilla & \texttt{dbqdj90k09pc73at2vdg}\\
+d3 50,000 per condition/arm & \texttt{dbqe0b1abdes73fo41sg}\\
+d5 50,000 per condition/arm & \texttt{dbqe0jhabdes73fo42kg}\\
+d3/d5 short-memory baseline & \texttt{dc1jj5eq4uuc73a415h0}\\\bottomrule
+\end{longtable}
+Use \url{https://quantum.cloud.ibm.com/jobs/} followed by the ID in the authorized IBM account. Access and quota are account-specific. The pre-pilot November 22 usage check showed 145 seconds remaining; the latest pilot consumed ten. A new live usage query is needed for a current balance.
+\topic{Build and software context}
+The recorded comparison environment used Stim 1.16.0, PyMatching 2.4.0, NumPy 2.2.6, Qiskit 2.3.1, Aer 0.17.2 and IBM Runtime 0.45.1. These are recorded versions, not claims about today's latest releases. Long-term reproduction also requires source/ISA hashes, seeds, calibration snapshots, extraction order and measurement mapping.
+
+Compile this source with \texttt{tectonic qec-observatory-research.tex}. For the three external evidence figures, retain the repository-relative \texttt{../../experiments\_data/} location or adjust the paths. Every other sketch is editable TikZ. Rebuilding the report does not run the experimental circuits.
+
+\clearpage
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{References}
+\bibitem{alpha} J. Bausch et al., ``Learning high-accuracy error decoding for quantum processors,'' \emph{Nature} 635 (2024). \url{https://doi.org/10.1038/s41586-024-08148-8}.
+\bibitem{google} Google Quantum AI, ``Suppressing quantum errors by scaling a surface code logical qubit,'' \emph{Nature} 614 (2023). \url{https://doi.org/10.1038/s41586-022-05434-1}.
+\bibitem{sycamore} Original Sycamore surface-code memory dataset. \url{https://doi.org/10.5281/zenodo.6804040}.
+\bibitem{pauliplus} Google DeepMind, original QEC Pauli+ data release and loading README. \url{https://storage.googleapis.com/gdm-qec/README}.
+\bibitem{si1000} C. Gidney, published circuit archive used for local SI1000 sample generation. \url{https://doi.org/10.5281/zenodo.7487893}.
+\bibitem{pymatching} O. Higgott and C. Gidney, ``Sparse Blossom: correcting a million errors per core second with minimum-weight matching.'' \url{https://arxiv.org/abs/2303.15933}. Implementation documentation: \url{https://pymatching.readthedocs.io/}.
+\bibitem{stim} Stim detector-error-model format and annotated circuit semantics. \url{https://github.com/quantumlib/Stim/blob/main/doc/file_format_dem_detector_error_model.md}.
+\bibitem{ibmtranspile} IBM Quantum, ``Transpiler stages.'' \url{https://quantum.cloud.ibm.com/docs/en/qiskit/transpiler-stages}.
+\bibitem{local} QEC Observatory, local experiment manifests and \texttt{RUN-INVENTORY.md}, records through 22 November 2026; interaction-map audit added 23 November. Local results in this report are project measurements or analyses, not results attributed to the external references.
+\end{thebibliography}
+\end{document}

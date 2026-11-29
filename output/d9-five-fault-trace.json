@@ -1,0 +1,4443 @@
+[
+  {
+    "frames": [
+      {
+        "after_stim_offset": 1387,
+        "active": [
+          [
+            82,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 1520,
+        "active": [
+          [
+            82,
+            "Z"
+          ],
+          [
+            106,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 2953,
+        "active": [
+          [
+            80,
+            "Z"
+          ],
+          [
+            82,
+            "Z"
+          ],
+          [
+            103,
+            "Z"
+          ],
+          [
+            105,
+            "Z"
+          ],
+          [
+            106,
+            "Y"
+          ],
+          [
+            107,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 3324,
+        "active": [
+          [
+            80,
+            "Z"
+          ],
+          [
+            82,
+            "Z"
+          ],
+          [
+            83,
+            "X"
+          ],
+          [
+            96,
+            "Y"
+          ],
+          [
+            97,
+            "X"
+          ],
+          [
+            104,
+            "Z"
+          ],
+          [
+            105,
+            "Z"
+          ],
+          [
+            106,
+            "Z"
+          ],
+          [
+            107,
+            "Y"
+          ],
+          [
+            109,
+            "Z"
+          ],
+          [
+            117,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 7667,
+        "active": [
+          [
+            81,
+            "X"
+          ],
+          [
+            82,
+            "Z"
+          ],
+          [
+            83,
+            "Z"
+          ],
+          [
+            87,
+            "X"
+          ],
+          [
+            97,
+            "X"
+          ],
+          [
+            102,
+            "Y"
+          ],
+          [
+            105,
+            "Y"
+          ],
+          [
+            106,
+            "Z"
+          ],
+          [
+            110,
+            "X"
+          ],
+          [
+            111,
+            "Z"
+          ],
+          [
+            112,
+            "Z"
+          ],
+          [
+            117,
+            "Z"
+          ],
+          [
+            118,
+            "X"
+          ],
+          [
+            129,
+            "Y"
+          ],
+          [
+            137,
+            "Z"
+          ]
+        ]
+      }
+    ],
+    "flipped_measurements": [
+      18,
+      21,
+      23,
+      29,
+      31,
+      77,
+      98,
+      101,
+      103,
+      109,
+      111,
+      157,
+      178,
+      181,
+      183,
+      189,
+      191,
+      237,
+      258,
+      261,
+      263,
+      269,
+      271,
+      317,
+      338,
+      341,
+      343,
+      349,
+      351,
+      397,
+      418,
+      421,
+      423,
+      429,
+      431,
+      477,
+      498,
+      501,
+      503,
+      509,
+      511,
+      557,
+      578,
+      581,
+      583,
+      589,
+      591,
+      637,
+      658,
+      661,
+      663,
+      669,
+      671,
+      717,
+      736,
+      737,
+      740,
+      741,
+      742,
+      743,
+      744,
+      748,
+      756
+    ],
+    "flipped_final_data": [
+      34,
+      36,
+      43,
+      45,
+      47,
+      49,
+      51,
+      60,
+      77
+    ],
+    "fired_detectors": 0,
+    "fired_detector_ids": [],
+    "logical_flips": [
+      1
+    ],
+    "label": "baseline",
+    "basis": "x",
+    "witness_size": 5,
+    "faults": [
+      {
+        "number": 1,
+        "stim_offset": 1520,
+        "paulis": [
+          [
+            106,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 983,
+          "gate": "sx",
+          "qubits": [
+            106
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D16[coords 8,6,0] D26[coords 12,6,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z106\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #1521 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 106\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 1520,
+              "active": [
+                [
+                  106,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 1527,
+              "qubits": [
+                106,
+                105
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 987,
+                "gate": "cz",
+                "qubits": [
+                  106,
+                  105
+                ]
+              }
+            },
+            {
+              "stim_offset": 1549,
+              "qubits": [
+                107,
+                106
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 999,
+                "gate": "cz",
+                "qubits": [
+                  107,
+                  106
+                ]
+              }
+            },
+            {
+              "stim_offset": 2998,
+              "qubits": [
+                107,
+                106
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 1842,
+                "gate": "cz",
+                "qubits": [
+                  107,
+                  106
+                ]
+              }
+            },
+            {
+              "stim_offset": 3010,
+              "qubits": [
+                107,
+                106
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 1848,
+                "gate": "cz",
+                "qubits": [
+                  107,
+                  106
+                ]
+              }
+            },
+            {
+              "stim_offset": 3012,
+              "qubits": [
+                107,
+                97
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 1849,
+                "gate": "cz",
+                "qubits": [
+                  107,
+                  97
+                ]
+              }
+            },
+            {
+              "stim_offset": 3143,
+              "qubits": [
+                117,
+                105
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 1922,
+                "gate": "cz",
+                "qubits": [
+                  117,
+                  105
+                ]
+              }
+            },
+            {
+              "stim_offset": 5347,
+              "qubits": [
+                106,
+                105
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3133,
+                "gate": "cz",
+                "qubits": [
+                  106,
+                  105
+                ]
+              }
+            },
+            {
+              "stim_offset": 5353,
+              "qubits": [
+                106,
+                105
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 3136,
+                "gate": "cz",
+                "qubits": [
+                  106,
+                  105
+                ]
+              }
+            },
+            {
+              "stim_offset": 5367,
+              "qubits": [
+                107,
+                106
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3144,
+                "gate": "cz",
+                "qubits": [
+                  107,
+                  106
+                ]
+              }
+            },
+            {
+              "stim_offset": 5516,
+              "qubits": [
+                117,
+                105
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3226,
+                "gate": "cz",
+                "qubits": [
+                  117,
+                  105
+                ]
+              }
+            },
+            {
+              "stim_offset": 5522,
+              "qubits": [
+                117,
+                105
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 3229,
+                "gate": "cz",
+                "qubits": [
+                  117,
+                  105
+                ]
+              }
+            },
+            {
+              "stim_offset": 7454,
+              "qubits": [
+                106,
+                105
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 4291,
+                "gate": "cz",
+                "qubits": [
+                  106,
+                  105
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            22,
+            23,
+            24,
+            31,
+            102,
+            103,
+            104,
+            111,
+            182,
+            183,
+            184,
+            191,
+            262,
+            263,
+            264,
+            271,
+            342,
+            343,
+            344,
+            351,
+            422,
+            423,
+            424,
+            431,
+            502,
+            503,
+            504,
+            511,
+            582,
+            583,
+            584,
+            591,
+            662,
+            663,
+            664,
+            671,
+            742,
+            743
+          ],
+          "flipped_final_data": [
+            47,
+            49
+          ],
+          "fired_detectors": 2,
+          "fired_detector_ids": [
+            16,
+            26
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "stim_offset": 3324,
+        "paulis": [
+          [
+            109,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 2017,
+          "gate": "sx",
+          "qubits": [
+            109
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D16[coords 8,6,0] D63[coords 4,6,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z109\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #3325 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 109\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 3324,
+              "active": [
+                [
+                  109,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 3333,
+              "qubits": [
+                118,
+                109
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2022,
+                "gate": "cz",
+                "qubits": [
+                  118,
+                  109
+                ]
+              }
+            },
+            {
+              "stim_offset": 3335,
+              "qubits": [
+                109,
+                110
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 2023,
+                "gate": "cz",
+                "qubits": [
+                  109,
+                  110
+                ]
+              }
+            },
+            {
+              "stim_offset": 3353,
+              "qubits": [
+                129,
+                118
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2034,
+                "gate": "cz",
+                "qubits": [
+                  129,
+                  118
+                ]
+              }
+            },
+            {
+              "stim_offset": 3359,
+              "qubits": [
+                129,
+                118
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 2037,
+                "gate": "cz",
+                "qubits": [
+                  129,
+                  118
+                ]
+              }
+            },
+            {
+              "stim_offset": 3461,
+              "qubits": [
+                128,
+                129
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2093,
+                "gate": "cz",
+                "qubits": [
+                  128,
+                  129
+                ]
+              }
+            },
+            {
+              "stim_offset": 5543,
+              "qubits": [
+                118,
+                109
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 3240,
+                "gate": "cz",
+                "qubits": [
+                  118,
+                  109
+                ]
+              }
+            },
+            {
+              "stim_offset": 5549,
+              "qubits": [
+                118,
+                109
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 3243,
+                "gate": "cz",
+                "qubits": [
+                  118,
+                  109
+                ]
+              }
+            },
+            {
+              "stim_offset": 5553,
+              "qubits": [
+                110,
+                109
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3245,
+                "gate": "cz",
+                "qubits": [
+                  110,
+                  109
+                ]
+              }
+            },
+            {
+              "stim_offset": 5559,
+              "qubits": [
+                110,
+                109
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3248,
+                "gate": "cz",
+                "qubits": [
+                  110,
+                  109
+                ]
+              }
+            },
+            {
+              "stim_offset": 5565,
+              "qubits": [
+                110,
+                109
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3251,
+                "gate": "cz",
+                "qubits": [
+                  110,
+                  109
+                ]
+              }
+            },
+            {
+              "stim_offset": 5587,
+              "qubits": [
+                109,
+                110
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3262,
+                "gate": "cz",
+                "qubits": [
+                  109,
+                  110
+                ]
+              }
+            },
+            {
+              "stim_offset": 5593,
+              "qubits": [
+                109,
+                110
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3265,
+                "gate": "cz",
+                "qubits": [
+                  109,
+                  110
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            21,
+            22,
+            29,
+            100,
+            101,
+            102,
+            109,
+            180,
+            181,
+            182,
+            189,
+            260,
+            261,
+            262,
+            269,
+            340,
+            341,
+            342,
+            349,
+            420,
+            421,
+            422,
+            429,
+            500,
+            501,
+            502,
+            509,
+            580,
+            581,
+            582,
+            589,
+            660,
+            661,
+            662,
+            669,
+            740,
+            741
+          ],
+          "flipped_final_data": [
+            43,
+            45
+          ],
+          "fired_detectors": 2,
+          "fired_detector_ids": [
+            16,
+            63
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "stim_offset": 1387,
+        "paulis": [
+          [
+            82,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 908,
+          "gate": "sx",
+          "qubits": [
+            82
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D26[coords 12,6,0] D31[coords 14,4,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z82\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #1388 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 82\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 1387,
+              "active": [
+                [
+                  82,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 2622,
+              "qubits": [
+                81,
+                82
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 1632,
+                "gate": "cz",
+                "qubits": [
+                  81,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 2626,
+              "qubits": [
+                81,
+                80
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 1634,
+                "gate": "cz",
+                "qubits": [
+                  81,
+                  80
+                ]
+              }
+            },
+            {
+              "stim_offset": 2632,
+              "qubits": [
+                81,
+                80
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 1637,
+                "gate": "cz",
+                "qubits": [
+                  81,
+                  80
+                ]
+              }
+            },
+            {
+              "stim_offset": 4885,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2884,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 4891,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 2887,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 4946,
+              "qubits": [
+                84,
+                83
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2916,
+                "gate": "cz",
+                "qubits": [
+                  84,
+                  83
+                ]
+              }
+            },
+            {
+              "stim_offset": 4952,
+              "qubits": [
+                84,
+                83
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 2919,
+                "gate": "cz",
+                "qubits": [
+                  84,
+                  83
+                ]
+              }
+            },
+            {
+              "stim_offset": 5001,
+              "qubits": [
+                81,
+                80
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2945,
+                "gate": "cz",
+                "qubits": [
+                  81,
+                  80
+                ]
+              }
+            },
+            {
+              "stim_offset": 5007,
+              "qubits": [
+                81,
+                80
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 2948,
+                "gate": "cz",
+                "qubits": [
+                  81,
+                  80
+                ]
+              }
+            },
+            {
+              "stim_offset": 5037,
+              "qubits": [
+                82,
+                81
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 2963,
+                "gate": "cz",
+                "qubits": [
+                  82,
+                  81
+                ]
+              }
+            },
+            {
+              "stim_offset": 5043,
+              "qubits": [
+                82,
+                81
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 2966,
+                "gate": "cz",
+                "qubits": [
+                  82,
+                  81
+                ]
+              }
+            },
+            {
+              "stim_offset": 5100,
+              "qubits": [
+                85,
+                84
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 2997,
+                "gate": "cz",
+                "qubits": [
+                  85,
+                  84
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            17,
+            24,
+            97,
+            104,
+            177,
+            184,
+            257,
+            264,
+            337,
+            344,
+            417,
+            424,
+            497,
+            504,
+            577,
+            584,
+            657,
+            664,
+            744
+          ],
+          "flipped_final_data": [
+            51
+          ],
+          "fired_detectors": 2,
+          "fired_detector_ids": [
+            26,
+            31
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "stim_offset": 2953,
+        "paulis": [
+          [
+            103,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 1816,
+          "gate": "sx",
+          "qubits": [
+            103
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D31[coords 14,4,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z103\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #2954 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 103\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 2953,
+              "active": [
+                [
+                  103,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 2962,
+              "qubits": [
+                103,
+                104
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 1821,
+                "gate": "cz",
+                "qubits": [
+                  103,
+                  104
+                ]
+              }
+            },
+            {
+              "stim_offset": 2972,
+              "qubits": [
+                96,
+                103
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 1826,
+                "gate": "cz",
+                "qubits": [
+                  96,
+                  103
+                ]
+              }
+            },
+            {
+              "stim_offset": 2978,
+              "qubits": [
+                96,
+                103
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 1829,
+                "gate": "cz",
+                "qubits": [
+                  96,
+                  103
+                ]
+              }
+            },
+            {
+              "stim_offset": 2980,
+              "qubits": [
+                96,
+                83
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 1830,
+                "gate": "cz",
+                "qubits": [
+                  96,
+                  83
+                ]
+              }
+            },
+            {
+              "stim_offset": 4885,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 2884,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 4891,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 2887,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 4897,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 2890,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 4962,
+              "qubits": [
+                82,
+                83
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 2924,
+                "gate": "cz",
+                "qubits": [
+                  82,
+                  83
+                ]
+              }
+            },
+            {
+              "stim_offset": 4968,
+              "qubits": [
+                82,
+                83
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 2927,
+                "gate": "cz",
+                "qubits": [
+                  82,
+                  83
+                ]
+              }
+            },
+            {
+              "stim_offset": 4974,
+              "qubits": [
+                82,
+                83
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 2930,
+                "gate": "cz",
+                "qubits": [
+                  82,
+                  83
+                ]
+              }
+            },
+            {
+              "stim_offset": 5021,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 2955,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            },
+            {
+              "stim_offset": 5027,
+              "qubits": [
+                83,
+                82
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 2958,
+                "gate": "cz",
+                "qubits": [
+                  83,
+                  82
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            17,
+            18,
+            77,
+            97,
+            98,
+            157,
+            177,
+            178,
+            237,
+            257,
+            258,
+            317,
+            337,
+            338,
+            397,
+            417,
+            418,
+            477,
+            497,
+            498,
+            557,
+            577,
+            578,
+            637,
+            657,
+            658,
+            717,
+            736,
+            737
+          ],
+          "flipped_final_data": [
+            34,
+            36
+          ],
+          "fired_detectors": 1,
+          "fired_detector_ids": [
+            31
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "stim_offset": 7667,
+        "paulis": [
+          [
+            111,
+            "Z"
+          ],
+          [
+            112,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 4406,
+          "gate": "cz",
+          "qubits": [
+            111,
+            112
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D63[coords 4,6,1] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z111*Z112\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #7668 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 111 112\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 7667,
+              "active": [
+                [
+                  111,
+                  "Z"
+                ],
+                [
+                  112,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 11627,
+              "qubits": [
+                113,
+                112
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 6691,
+                "gate": "cz",
+                "qubits": [
+                  113,
+                  112
+                ]
+              }
+            },
+            {
+              "stim_offset": 11633,
+              "qubits": [
+                113,
+                112
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 6694,
+                "gate": "cz",
+                "qubits": [
+                  113,
+                  112
+                ]
+              }
+            },
+            {
+              "stim_offset": 11649,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 6703,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 11655,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 6706,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 11692,
+              "qubits": [
+                119,
+                113
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 6728,
+                "gate": "cz",
+                "qubits": [
+                  119,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 11698,
+              "qubits": [
+                119,
+                113
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 6731,
+                "gate": "cz",
+                "qubits": [
+                  119,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 13860,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 7920,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 13866,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 7923,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 13921,
+              "qubits": [
+                112,
+                111
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 7953,
+                "gate": "cz",
+                "qubits": [
+                  112,
+                  111
+                ]
+              }
+            },
+            {
+              "stim_offset": 14184,
+              "qubits": [
+                133,
+                119
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 8094,
+                "gate": "cz",
+                "qubits": [
+                  133,
+                  119
+                ]
+              }
+            },
+            {
+              "stim_offset": 14190,
+              "qubits": [
+                133,
+                119
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 8097,
+                "gate": "cz",
+                "qubits": [
+                  133,
+                  119
+                ]
+              }
+            },
+            {
+              "stim_offset": 14526,
+              "qubits": [
+                132,
+                133
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 8284,
+                "gate": "cz",
+                "qubits": [
+                  132,
+                  133
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            100,
+            180,
+            260,
+            340,
+            420,
+            500,
+            580,
+            660,
+            748,
+            756
+          ],
+          "flipped_final_data": [
+            60,
+            77
+          ],
+          "fired_detectors": 1,
+          "fired_detector_ids": [
+            63
+          ],
+          "logical_flips": [
+            1
+          ]
+        }
+      }
+    ],
+    "cz": 14001,
+    "depth": 2611,
+    "independent_stim_verification_shots": 64
+  },
+  {
+    "frames": [
+      {
+        "after_stim_offset": 5687,
+        "active": [
+          [
+            150,
+            "X"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 6621,
+        "active": [
+          [
+            58,
+            "X"
+          ],
+          [
+            148,
+            "X"
+          ],
+          [
+            149,
+            "X"
+          ],
+          [
+            150,
+            "Y"
+          ],
+          [
+            151,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 10619,
+        "active": [
+          [
+            51,
+            "Y"
+          ],
+          [
+            69,
+            "X"
+          ],
+          [
+            70,
+            "X"
+          ],
+          [
+            91,
+            "X"
+          ],
+          [
+            147,
+            "Y"
+          ],
+          [
+            150,
+            "X"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 13200,
+        "active": [
+          [
+            58,
+            "X"
+          ],
+          [
+            71,
+            "Y"
+          ],
+          [
+            73,
+            "Z"
+          ],
+          [
+            74,
+            "Z"
+          ],
+          [
+            110,
+            "X"
+          ],
+          [
+            111,
+            "X"
+          ],
+          [
+            137,
+            "Y"
+          ],
+          [
+            151,
+            "X"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 13867,
+        "active": [
+          [
+            58,
+            "X"
+          ],
+          [
+            71,
+            "Y"
+          ],
+          [
+            72,
+            "X"
+          ],
+          [
+            73,
+            "X"
+          ],
+          [
+            74,
+            "X"
+          ],
+          [
+            75,
+            "X"
+          ],
+          [
+            98,
+            "X"
+          ],
+          [
+            110,
+            "X"
+          ],
+          [
+            119,
+            "Z"
+          ],
+          [
+            133,
+            "Z"
+          ],
+          [
+            137,
+            "Y"
+          ],
+          [
+            151,
+            "X"
+          ]
+        ]
+      }
+    ],
+    "flipped_measurements": [
+      3,
+      63,
+      75,
+      83,
+      143,
+      155,
+      163,
+      223,
+      235,
+      243,
+      303,
+      315,
+      323,
+      383,
+      395,
+      403,
+      463,
+      475,
+      483,
+      543,
+      555,
+      563,
+      623,
+      635,
+      643,
+      703,
+      715,
+      722,
+      731,
+      739,
+      748,
+      758,
+      767,
+      775,
+      783,
+      792
+    ],
+    "flipped_final_data": [
+      5,
+      24,
+      41,
+      60,
+      81,
+      100,
+      117,
+      134,
+      153
+    ],
+    "fired_detectors": 0,
+    "fired_detector_ids": [],
+    "logical_flips": [
+      1
+    ],
+    "label": "baseline",
+    "basis": "z",
+    "witness_size": 5,
+    "faults": [
+      {
+        "number": 1,
+        "stim_offset": 13867,
+        "paulis": [
+          [
+            133,
+            "Z"
+          ],
+          [
+            119,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 7854,
+          "gate": "cz",
+          "qubits": [
+            133,
+            119
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D55[coords 4,4,1] D73[coords 4,8,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z133*Z119\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #13868 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 133 119\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 13867,
+              "active": [
+                [
+                  119,
+                  "Z"
+                ],
+                [
+                  133,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 13872,
+              "qubits": [
+                133,
+                119
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 7857,
+                "gate": "cz",
+                "qubits": [
+                  133,
+                  119
+                ]
+              }
+            },
+            {
+              "stim_offset": 16276,
+              "qubits": [
+                133,
+                119
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 9174,
+                "gate": "cz",
+                "qubits": [
+                  133,
+                  119
+                ]
+              }
+            },
+            {
+              "stim_offset": 16288,
+              "qubits": [
+                133,
+                119
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9180,
+                "gate": "cz",
+                "qubits": [
+                  133,
+                  119
+                ]
+              }
+            },
+            {
+              "stim_offset": 16319,
+              "qubits": [
+                119,
+                113
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 9197,
+                "gate": "cz",
+                "qubits": [
+                  119,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 16325,
+              "qubits": [
+                119,
+                113
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9200,
+                "gate": "cz",
+                "qubits": [
+                  119,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 16331,
+              "qubits": [
+                119,
+                113
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9203,
+                "gate": "cz",
+                "qubits": [
+                  119,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 16335,
+              "qubits": [
+                113,
+                112
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 9205,
+                "gate": "cz",
+                "qubits": [
+                  113,
+                  112
+                ]
+              }
+            },
+            {
+              "stim_offset": 16341,
+              "qubits": [
+                113,
+                112
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9208,
+                "gate": "cz",
+                "qubits": [
+                  113,
+                  112
+                ]
+              }
+            },
+            {
+              "stim_offset": 16347,
+              "qubits": [
+                113,
+                112
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9211,
+                "gate": "cz",
+                "qubits": [
+                  113,
+                  112
+                ]
+              }
+            },
+            {
+              "stim_offset": 16403,
+              "qubits": [
+                112,
+                113
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 9239,
+                "gate": "cz",
+                "qubits": [
+                  112,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 16409,
+              "qubits": [
+                112,
+                113
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9242,
+                "gate": "cz",
+                "qubits": [
+                  112,
+                  113
+                ]
+              }
+            },
+            {
+              "stim_offset": 16415,
+              "qubits": [
+                112,
+                113
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 9245,
+                "gate": "cz",
+                "qubits": [
+                  112,
+                  113
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            92,
+            109,
+            172,
+            189,
+            252,
+            269,
+            332,
+            349,
+            412,
+            429,
+            492,
+            509,
+            572,
+            589,
+            652,
+            669,
+            739,
+            748
+          ],
+          "flipped_final_data": [
+            41,
+            60
+          ],
+          "fired_detectors": 2,
+          "fired_detector_ids": [
+            55,
+            73
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "stim_offset": 5687,
+        "paulis": [
+          [
+            150,
+            "X"
+          ]
+        ],
+        "native": {
+          "isa_index": 3252,
+          "gate": "sx",
+          "qubits": [
+            150
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D55[coords 4,4,1] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: X150\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #5688 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 150\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 5687,
+              "active": [
+                [
+                  150,
+                  "X"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 5688,
+              "qubits": [
+                150,
+                149
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3253,
+                "gate": "cz",
+                "qubits": [
+                  150,
+                  149
+                ]
+              }
+            },
+            {
+              "stim_offset": 5694,
+              "qubits": [
+                150,
+                149
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3256,
+                "gate": "cz",
+                "qubits": [
+                  150,
+                  149
+                ]
+              }
+            },
+            {
+              "stim_offset": 5696,
+              "qubits": [
+                149,
+                148
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3257,
+                "gate": "cz",
+                "qubits": [
+                  149,
+                  148
+                ]
+              }
+            },
+            {
+              "stim_offset": 5722,
+              "qubits": [
+                151,
+                150
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3272,
+                "gate": "cz",
+                "qubits": [
+                  151,
+                  150
+                ]
+              }
+            },
+            {
+              "stim_offset": 7920,
+              "qubits": [
+                149,
+                148
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 4478,
+                "gate": "cz",
+                "qubits": [
+                  149,
+                  148
+                ]
+              }
+            },
+            {
+              "stim_offset": 7932,
+              "qubits": [
+                149,
+                148
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 4484,
+                "gate": "cz",
+                "qubits": [
+                  149,
+                  148
+                ]
+              }
+            },
+            {
+              "stim_offset": 7946,
+              "qubits": [
+                150,
+                149
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 4494,
+                "gate": "cz",
+                "qubits": [
+                  150,
+                  149
+                ]
+              }
+            },
+            {
+              "stim_offset": 7974,
+              "qubits": [
+                151,
+                138
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 4509,
+                "gate": "cz",
+                "qubits": [
+                  151,
+                  138
+                ]
+              }
+            },
+            {
+              "stim_offset": 7980,
+              "qubits": [
+                151,
+                138
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 4512,
+                "gate": "cz",
+                "qubits": [
+                  151,
+                  138
+                ]
+              }
+            },
+            {
+              "stim_offset": 8484,
+              "qubits": [
+                148,
+                149
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 4873,
+                "gate": "cz",
+                "qubits": [
+                  148,
+                  149
+                ]
+              }
+            },
+            {
+              "stim_offset": 8490,
+              "qubits": [
+                148,
+                149
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 4876,
+                "gate": "cz",
+                "qubits": [
+                  148,
+                  149
+                ]
+              }
+            },
+            {
+              "stim_offset": 8496,
+              "qubits": [
+                148,
+                149
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 4879,
+                "gate": "cz",
+                "qubits": [
+                  148,
+                  149
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            3,
+            75,
+            83,
+            92,
+            155,
+            163,
+            172,
+            235,
+            243,
+            252,
+            315,
+            323,
+            332,
+            395,
+            403,
+            412,
+            475,
+            483,
+            492,
+            555,
+            563,
+            572,
+            635,
+            643,
+            652,
+            715,
+            722,
+            731
+          ],
+          "flipped_final_data": [
+            5,
+            24
+          ],
+          "fired_detectors": 1,
+          "fired_detector_ids": [
+            55
+          ],
+          "logical_flips": [
+            1
+          ]
+        }
+      },
+      {
+        "number": 3,
+        "stim_offset": 10619,
+        "paulis": [
+          [
+            91,
+            "X"
+          ]
+        ],
+        "native": {
+          "isa_index": 6085,
+          "gate": "sx",
+          "qubits": [
+            91
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D73[coords 4,8,1] D82[coords 6,10,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: X91\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #10620 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 91\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 10619,
+              "active": [
+                [
+                  91,
+                  "X"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 10814,
+              "qubits": [
+                98,
+                91
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 6188,
+                "gate": "cz",
+                "qubits": [
+                  98,
+                  91
+                ]
+              }
+            },
+            {
+              "stim_offset": 10820,
+              "qubits": [
+                98,
+                91
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 6191,
+                "gate": "cz",
+                "qubits": [
+                  98,
+                  91
+                ]
+              }
+            },
+            {
+              "stim_offset": 10826,
+              "qubits": [
+                98,
+                91
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 6194,
+                "gate": "cz",
+                "qubits": [
+                  98,
+                  91
+                ]
+              }
+            },
+            {
+              "stim_offset": 11325,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 6460,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 11331,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 6463,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 11337,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 6466,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 11339,
+              "qubits": [
+                111,
+                110
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 6467,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  110
+                ]
+              }
+            },
+            {
+              "stim_offset": 13516,
+              "qubits": [
+                110,
+                111
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 7666,
+                "gate": "cz",
+                "qubits": [
+                  110,
+                  111
+                ]
+              }
+            },
+            {
+              "stim_offset": 13528,
+              "qubits": [
+                110,
+                111
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 7672,
+                "gate": "cz",
+                "qubits": [
+                  110,
+                  111
+                ]
+              }
+            },
+            {
+              "stim_offset": 13536,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 7677,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 13542,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 7680,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            },
+            {
+              "stim_offset": 13548,
+              "qubits": [
+                111,
+                98
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 7683,
+                "gate": "cz",
+                "qubits": [
+                  111,
+                  98
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            109,
+            118,
+            189,
+            198,
+            269,
+            278,
+            349,
+            358,
+            429,
+            438,
+            509,
+            518,
+            589,
+            598,
+            669,
+            678,
+            758
+          ],
+          "flipped_final_data": [
+            81
+          ],
+          "fired_detectors": 2,
+          "fired_detector_ids": [
+            73,
+            82
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 4,
+        "stim_offset": 13200,
+        "paulis": [
+          [
+            74,
+            "Z"
+          ],
+          [
+            73,
+            "Z"
+          ]
+        ],
+        "native": {
+          "isa_index": 7490,
+          "gate": "cz",
+          "qubits": [
+            74,
+            73
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D82[coords 6,10,1] D98[coords 2,14,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z74*Z73\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #13201 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 74 73\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 13200,
+              "active": [
+                [
+                  73,
+                  "Z"
+                ],
+                [
+                  74,
+                  "Z"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 13205,
+              "qubits": [
+                74,
+                73
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 7493,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  73
+                ]
+              }
+            },
+            {
+              "stim_offset": 13207,
+              "qubits": [
+                73,
+                72
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 7494,
+                "gate": "cz",
+                "qubits": [
+                  73,
+                  72
+                ]
+              }
+            },
+            {
+              "stim_offset": 13212,
+              "qubits": [
+                74,
+                75
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 7497,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  75
+                ]
+              }
+            },
+            {
+              "stim_offset": 15353,
+              "qubits": [
+                74,
+                73
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 8676,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  73
+                ]
+              }
+            },
+            {
+              "stim_offset": 15365,
+              "qubits": [
+                74,
+                73
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 8682,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  73
+                ]
+              }
+            },
+            {
+              "stim_offset": 15373,
+              "qubits": [
+                74,
+                75
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 8687,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  75
+                ]
+              }
+            },
+            {
+              "stim_offset": 15396,
+              "qubits": [
+                74,
+                75
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 8699,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  75
+                ]
+              }
+            },
+            {
+              "stim_offset": 15402,
+              "qubits": [
+                74,
+                75
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 8702,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  75
+                ]
+              }
+            },
+            {
+              "stim_offset": 15408,
+              "qubits": [
+                74,
+                75
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 8705,
+                "gate": "cz",
+                "qubits": [
+                  74,
+                  75
+                ]
+              }
+            },
+            {
+              "stim_offset": 15664,
+              "qubits": [
+                79,
+                73
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 8843,
+                "gate": "cz",
+                "qubits": [
+                  79,
+                  73
+                ]
+              }
+            },
+            {
+              "stim_offset": 15670,
+              "qubits": [
+                79,
+                73
+              ],
+              "before": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 8846,
+                "gate": "cz",
+                "qubits": [
+                  79,
+                  73
+                ]
+              }
+            },
+            {
+              "stim_offset": 15676,
+              "qubits": [
+                79,
+                73
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "native": {
+                "isa_index": 8849,
+                "gate": "cz",
+                "qubits": [
+                  79,
+                  73
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            118,
+            134,
+            198,
+            214,
+            278,
+            294,
+            358,
+            374,
+            438,
+            454,
+            518,
+            534,
+            598,
+            614,
+            678,
+            694,
+            767,
+            775
+          ],
+          "flipped_final_data": [
+            100,
+            117
+          ],
+          "fired_detectors": 2,
+          "fired_detector_ids": [
+            82,
+            98
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      },
+      {
+        "number": 5,
+        "stim_offset": 6621,
+        "paulis": [
+          [
+            58,
+            "X"
+          ]
+        ],
+        "native": {
+          "isa_index": 3772,
+          "gate": "sx",
+          "qubits": [
+            58
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D98[coords 2,14,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: X58\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #6622 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 58\n    }\n}",
+        "individual_effect": {
+          "frames": [
+            {
+              "after_stim_offset": 6621,
+              "active": [
+                [
+                  58,
+                  "X"
+                ]
+              ]
+            }
+          ],
+          "propagation_events": [
+            {
+              "stim_offset": 6624,
+              "qubits": [
+                58,
+                71
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3774,
+                "gate": "cz",
+                "qubits": [
+                  58,
+                  71
+                ]
+              }
+            },
+            {
+              "stim_offset": 6630,
+              "qubits": [
+                58,
+                71
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3777,
+                "gate": "cz",
+                "qubits": [
+                  58,
+                  71
+                ]
+              }
+            },
+            {
+              "stim_offset": 6640,
+              "qubits": [
+                58,
+                51
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3782,
+                "gate": "cz",
+                "qubits": [
+                  58,
+                  51
+                ]
+              }
+            },
+            {
+              "stim_offset": 6646,
+              "qubits": [
+                58,
+                51
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 3785,
+                "gate": "cz",
+                "qubits": [
+                  58,
+                  51
+                ]
+              }
+            },
+            {
+              "stim_offset": 6652,
+              "qubits": [
+                52,
+                51
+              ],
+              "before": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3789,
+                "gate": "cz",
+                "qubits": [
+                  52,
+                  51
+                ]
+              }
+            },
+            {
+              "stim_offset": 6661,
+              "qubits": [
+                71,
+                70
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 3794,
+                "gate": "cz",
+                "qubits": [
+                  71,
+                  70
+                ]
+              }
+            },
+            {
+              "stim_offset": 6667,
+              "qubits": [
+                71,
+                70
+              ],
+              "before": [
+                1,
+                0,
+                1,
+                1
+              ],
+              "after": [
+                1,
+                1,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3797,
+                "gate": "cz",
+                "qubits": [
+                  71,
+                  70
+                ]
+              }
+            },
+            {
+              "stim_offset": 6673,
+              "qubits": [
+                71,
+                70
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                0
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                0
+              ],
+              "native": {
+                "isa_index": 3800,
+                "gate": "cz",
+                "qubits": [
+                  71,
+                  70
+                ]
+              }
+            },
+            {
+              "stim_offset": 9705,
+              "qubits": [
+                51,
+                50
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 5597,
+                "gate": "cz",
+                "qubits": [
+                  51,
+                  50
+                ]
+              }
+            },
+            {
+              "stim_offset": 9711,
+              "qubits": [
+                51,
+                50
+              ],
+              "before": [
+                0,
+                1,
+                1,
+                1
+              ],
+              "after": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "native": {
+                "isa_index": 5600,
+                "gate": "cz",
+                "qubits": [
+                  51,
+                  50
+                ]
+              }
+            },
+            {
+              "stim_offset": 10156,
+              "qubits": [
+                70,
+                69
+              ],
+              "before": [
+                1,
+                0,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                0,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 5836,
+                "gate": "cz",
+                "qubits": [
+                  70,
+                  69
+                ]
+              }
+            },
+            {
+              "stim_offset": 10201,
+              "qubits": [
+                50,
+                51
+              ],
+              "before": [
+                1,
+                1,
+                0,
+                0
+              ],
+              "after": [
+                1,
+                1,
+                0,
+                1
+              ],
+              "native": {
+                "isa_index": 5859,
+                "gate": "cz",
+                "qubits": [
+                  50,
+                  51
+                ]
+              }
+            }
+          ],
+          "flipped_measurements": [
+            63,
+            134,
+            143,
+            214,
+            223,
+            294,
+            303,
+            374,
+            383,
+            454,
+            463,
+            534,
+            543,
+            614,
+            623,
+            694,
+            703,
+            783,
+            792
+          ],
+          "flipped_final_data": [
+            134,
+            153
+          ],
+          "fired_detectors": 1,
+          "fired_detector_ids": [
+            98
+          ],
+          "logical_flips": [
+            0
+          ]
+        }
+      }
+    ],
+    "cz": 14001,
+    "depth": 2603,
+    "independent_stim_verification_shots": 64
+  }
+]

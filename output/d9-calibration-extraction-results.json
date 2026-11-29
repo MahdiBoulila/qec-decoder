@@ -1,0 +1,4226 @@
+{
+  "cases": [
+    {
+      "frames": [
+        {
+          "after_stim_offset": 214,
+          "active": [
+            [
+              51,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 1862,
+          "active": [
+            [
+              58,
+              "Z"
+            ],
+            [
+              68,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 1949,
+          "active": [
+            [
+              51,
+              "Z"
+            ],
+            [
+              59,
+              "Z"
+            ],
+            [
+              68,
+              "Y"
+            ],
+            [
+              69,
+              "Y"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 2047,
+          "active": [
+            [
+              51,
+              "Z"
+            ],
+            [
+              55,
+              "Z"
+            ],
+            [
+              61,
+              "Z"
+            ],
+            [
+              68,
+              "Y"
+            ],
+            [
+              69,
+              "Z"
+            ],
+            [
+              73,
+              "Z"
+            ],
+            [
+              78,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 5029,
+          "active": [
+            [
+              53,
+              "Z"
+            ],
+            [
+              54,
+              "Z"
+            ],
+            [
+              55,
+              "Z"
+            ],
+            [
+              56,
+              "Y"
+            ],
+            [
+              57,
+              "X"
+            ],
+            [
+              58,
+              "Z"
+            ],
+            [
+              62,
+              "X"
+            ],
+            [
+              63,
+              "Z"
+            ],
+            [
+              65,
+              "Z"
+            ],
+            [
+              69,
+              "Y"
+            ],
+            [
+              70,
+              "Z"
+            ],
+            [
+              71,
+              "Y"
+            ],
+            [
+              78,
+              "Y"
+            ],
+            [
+              81,
+              "Z"
+            ],
+            [
+              82,
+              "Z"
+            ],
+            [
+              86,
+              "Z"
+            ],
+            [
+              87,
+              "Z"
+            ],
+            [
+              92,
+              "X"
+            ]
+          ]
+        }
+      ],
+      "propagation_events": [
+        {
+          "stim_offset": 1718,
+          "qubits": [
+            58,
+            51
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1724,
+          "qubits": [
+            58,
+            51
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 1871,
+          "qubits": [
+            69,
+            68
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1887,
+          "qubits": [
+            58,
+            51
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1893,
+          "qubits": [
+            58,
+            51
+          ],
+          "before": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1956,
+          "qubits": [
+            59,
+            55
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1969,
+          "qubits": [
+            75,
+            59
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1975,
+          "qubits": [
+            75,
+            59
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 1985,
+          "qubits": [
+            74,
+            75
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 1991,
+          "qubits": [
+            74,
+            75
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 2001,
+          "qubits": [
+            73,
+            74
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 2007,
+          "qubits": [
+            73,
+            74
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "flipped_measurements": [
+        26,
+        35,
+        40,
+        50,
+        55,
+        63,
+        106,
+        115,
+        120,
+        130,
+        135,
+        143,
+        186,
+        195,
+        200,
+        210,
+        215,
+        223,
+        266,
+        275,
+        280,
+        290,
+        295,
+        303,
+        346,
+        355,
+        360,
+        370,
+        375,
+        383,
+        426,
+        435,
+        440,
+        450,
+        455,
+        463,
+        506,
+        515,
+        520,
+        530,
+        535,
+        543,
+        586,
+        595,
+        600,
+        610,
+        615,
+        623,
+        666,
+        675,
+        680,
+        690,
+        695,
+        703,
+        742,
+        743,
+        744,
+        745,
+        751,
+        755,
+        760,
+        768,
+        776,
+        783,
+        784
+      ],
+      "flipped_final_data": [
+        47,
+        49,
+        51,
+        53,
+        66,
+        74,
+        85,
+        102,
+        119,
+        134,
+        136
+      ],
+      "fired_detectors": 0,
+      "fired_detector_ids": [],
+      "logical_flips": [
+        1
+      ],
+      "label": "reuse14-x-order0123",
+      "basis": "x",
+      "witness_size": 5,
+      "faults": [
+        {
+          "number": 1,
+          "stim_offset": 214,
+          "paulis": [
+            [
+              51,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 134,
+            "gate": "sx",
+            "qubits": [
+              51
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D4[coords 2,16,0] D8[coords 4,14,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z51\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #215 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 51\n    }\n}"
+        },
+        {
+          "number": 2,
+          "stim_offset": 1862,
+          "paulis": [
+            [
+              68,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 1114,
+            "gate": "sx",
+            "qubits": [
+              68
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D4[coords 2,16,0] D36[coords 16,6,0] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z68\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #1863 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 68\n    }\n}"
+        },
+        {
+          "number": 3,
+          "stim_offset": 1949,
+          "paulis": [
+            [
+              59,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 1165,
+            "gate": "sx",
+            "qubits": [
+              59
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D8[coords 4,14,0] D17[coords 8,10,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z59\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #1950 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 59\n    }\n}"
+        },
+        {
+          "number": 4,
+          "stim_offset": 5029,
+          "paulis": [
+            [
+              87,
+              "Z"
+            ],
+            [
+              86,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 2830,
+            "gate": "cz",
+            "qubits": [
+              87,
+              86
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D17[coords 8,10,0] D26[coords 12,6,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z87*Z86\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #5030 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 87 86\n    }\n}"
+        },
+        {
+          "number": 5,
+          "stim_offset": 2047,
+          "paulis": [
+            [
+              61,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 1217,
+            "gate": "sx",
+            "qubits": [
+              61
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D26[coords 12,6,0] D36[coords 16,6,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z61\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #2048 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 61\n    }\n}"
+        }
+      ],
+      "cz": 16233,
+      "depth": 2965,
+      "id": "reuse14-x-order0123",
+      "reuse_seed": 14,
+      "cx_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_distance": 9,
+      "initial_layout": [
+        119,
+        133,
+        134,
+        149,
+        144,
+        141,
+        140,
+        142,
+        116,
+        120,
+        101,
+        138,
+        155,
+        135,
+        139,
+        154,
+        131,
+        146,
+        147,
+        145,
+        143,
+        136,
+        121,
+        122,
+        102,
+        100,
+        96,
+        103,
+        127,
+        151,
+        152,
+        153,
+        130,
+        132,
+        150,
+        148,
+        126,
+        125,
+        124,
+        123,
+        106,
+        105,
+        63,
+        104,
+        83,
+        85,
+        98,
+        115,
+        129,
+        110,
+        118,
+        128,
+        137,
+        97,
+        117,
+        87,
+        107,
+        77,
+        65,
+        81,
+        61,
+        76,
+        78,
+        68,
+        99,
+        114,
+        113,
+        112,
+        91,
+        109,
+        111,
+        108,
+        88,
+        86,
+        89,
+        84,
+        66,
+        64,
+        62,
+        60,
+        42,
+        56,
+        82,
+        95,
+        93,
+        94,
+        92,
+        79,
+        90,
+        54,
+        70,
+        52,
+        67,
+        48,
+        46,
+        44,
+        43,
+        36,
+        41,
+        22,
+        80,
+        72,
+        73,
+        74,
+        75,
+        59,
+        55,
+        35,
+        34,
+        19,
+        31,
+        29,
+        28,
+        26,
+        24,
+        20,
+        21,
+        37,
+        69,
+        71,
+        51,
+        53,
+        39,
+        33,
+        18,
+        15,
+        13,
+        14,
+        7,
+        17,
+        5,
+        16,
+        23,
+        25,
+        45,
+        57,
+        47,
+        58,
+        49,
+        38,
+        30,
+        32,
+        9,
+        12,
+        11,
+        10,
+        27,
+        6,
+        0,
+        2,
+        1,
+        3,
+        40,
+        50,
+        8,
+        4
+      ],
+      "calibration": {
+        "cost": 72.37522588595353,
+        "excluded_sites": [],
+        "calibration_date": "2026-11-12T19:32:30-05:00"
+      }
+    },
+    {
+      "frames": [
+        {
+          "after_stim_offset": 428,
+          "active": [
+            [
+              0,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 9412,
+          "active": [
+            [
+              0,
+              "Y"
+            ],
+            [
+              2,
+              "Z"
+            ],
+            [
+              3,
+              "Z"
+            ],
+            [
+              7,
+              "Z"
+            ],
+            [
+              8,
+              "Z"
+            ],
+            [
+              9,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 9875,
+          "active": [
+            [
+              0,
+              "Y"
+            ],
+            [
+              2,
+              "Z"
+            ],
+            [
+              3,
+              "Z"
+            ],
+            [
+              8,
+              "X"
+            ],
+            [
+              9,
+              "X"
+            ],
+            [
+              10,
+              "X"
+            ],
+            [
+              37,
+              "Z"
+            ],
+            [
+              45,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 11181,
+          "active": [
+            [
+              0,
+              "Y"
+            ],
+            [
+              2,
+              "Z"
+            ],
+            [
+              3,
+              "Z"
+            ],
+            [
+              8,
+              "X"
+            ],
+            [
+              9,
+              "X"
+            ],
+            [
+              10,
+              "X"
+            ],
+            [
+              37,
+              "X"
+            ],
+            [
+              43,
+              "X"
+            ],
+            [
+              101,
+              "Z"
+            ],
+            [
+              102,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 15519,
+          "active": [
+            [
+              2,
+              "Y"
+            ],
+            [
+              3,
+              "X"
+            ],
+            [
+              10,
+              "X"
+            ],
+            [
+              11,
+              "X"
+            ],
+            [
+              32,
+              "X"
+            ],
+            [
+              37,
+              "X"
+            ],
+            [
+              63,
+              "X"
+            ],
+            [
+              64,
+              "X"
+            ],
+            [
+              82,
+              "Z"
+            ],
+            [
+              83,
+              "Z"
+            ],
+            [
+              101,
+              "X"
+            ],
+            [
+              104,
+              "X"
+            ]
+          ]
+        }
+      ],
+      "propagation_events": [
+        {
+          "stim_offset": 444,
+          "qubits": [
+            1,
+            0
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 450,
+          "qubits": [
+            1,
+            0
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 462,
+          "qubits": [
+            2,
+            1
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 468,
+          "qubits": [
+            2,
+            1
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 775,
+          "qubits": [
+            2,
+            3
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3305,
+          "qubits": [
+            1,
+            2
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3314,
+          "qubits": [
+            4,
+            3
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3320,
+          "qubits": [
+            4,
+            3
+          ],
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3326,
+          "qubits": [
+            4,
+            3
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3336,
+          "qubits": [
+            5,
+            4
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3342,
+          "qubits": [
+            5,
+            4
+          ],
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3348,
+          "qubits": [
+            5,
+            4
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "flipped_measurements": [
+        70,
+        74,
+        150,
+        154,
+        230,
+        234,
+        310,
+        314,
+        390,
+        394,
+        470,
+        474,
+        550,
+        554,
+        630,
+        634,
+        710,
+        714,
+        727,
+        735,
+        744,
+        753,
+        762,
+        771,
+        779,
+        788,
+        798
+      ],
+      "flipped_final_data": [
+        15,
+        32,
+        51,
+        70,
+        89,
+        108,
+        125,
+        144,
+        165
+      ],
+      "fired_detectors": 0,
+      "fired_detector_ids": [],
+      "logical_flips": [
+        1
+      ],
+      "label": "reuse14-z-order0123",
+      "basis": "z",
+      "witness_size": 5,
+      "faults": [
+        {
+          "number": 1,
+          "stim_offset": 428,
+          "paulis": [
+            [
+              0,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 272,
+            "gate": "sx",
+            "qubits": [
+              0
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D27[coords 12,16,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z0\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #429 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 0\n    }\n}"
+        },
+        {
+          "number": 2,
+          "stim_offset": 9412,
+          "paulis": [
+            [
+              9,
+              "Z"
+            ],
+            [
+              8,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 5103,
+            "gate": "cz",
+            "qubits": [
+              9,
+              8
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D27[coords 12,16,0] D95[coords 12,12,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z9*Z8\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #9413 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 9 8\n    }\n}"
+        },
+        {
+          "number": 3,
+          "stim_offset": 15519,
+          "paulis": [
+            [
+              83,
+              "Z"
+            ],
+            [
+              82,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 8515,
+            "gate": "cz",
+            "qubits": [
+              83,
+              82
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D59[coords 12,4,1] D77[coords 12,8,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z83*Z82\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #15520 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 83 82\n    }\n}"
+        },
+        {
+          "number": 4,
+          "stim_offset": 11181,
+          "paulis": [
+            [
+              102,
+              "Z"
+            ],
+            [
+              101,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 6061,
+            "gate": "cz",
+            "qubits": [
+              102,
+              101
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D59[coords 12,4,1] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z102*Z101\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #11182 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 102 101\n    }\n}"
+        },
+        {
+          "number": 5,
+          "stim_offset": 9875,
+          "paulis": [
+            [
+              45,
+              "Z"
+            ],
+            [
+              37,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 5356,
+            "gate": "cz",
+            "qubits": [
+              45,
+              37
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D77[coords 12,8,1] D95[coords 12,12,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z45*Z37\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #9876 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 45 37\n    }\n}"
+        }
+      ],
+      "cz": 16233,
+      "depth": 2957,
+      "id": "reuse14-z-order0123",
+      "reuse_seed": 14,
+      "cx_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "source_distance": 9,
+      "initial_layout": [
+        119,
+        133,
+        134,
+        149,
+        144,
+        141,
+        140,
+        142,
+        116,
+        120,
+        101,
+        138,
+        155,
+        135,
+        139,
+        154,
+        131,
+        146,
+        147,
+        145,
+        143,
+        136,
+        121,
+        122,
+        102,
+        100,
+        96,
+        103,
+        127,
+        151,
+        152,
+        153,
+        130,
+        132,
+        150,
+        148,
+        126,
+        125,
+        124,
+        123,
+        106,
+        105,
+        63,
+        104,
+        83,
+        85,
+        98,
+        115,
+        129,
+        110,
+        118,
+        128,
+        137,
+        97,
+        117,
+        87,
+        107,
+        77,
+        65,
+        81,
+        61,
+        76,
+        78,
+        68,
+        99,
+        114,
+        113,
+        112,
+        91,
+        109,
+        111,
+        108,
+        88,
+        86,
+        89,
+        84,
+        66,
+        64,
+        62,
+        60,
+        42,
+        56,
+        82,
+        95,
+        93,
+        94,
+        92,
+        79,
+        90,
+        54,
+        70,
+        52,
+        67,
+        48,
+        46,
+        44,
+        43,
+        36,
+        41,
+        22,
+        80,
+        72,
+        73,
+        74,
+        75,
+        59,
+        55,
+        35,
+        34,
+        19,
+        31,
+        29,
+        28,
+        26,
+        24,
+        20,
+        21,
+        37,
+        69,
+        71,
+        51,
+        53,
+        39,
+        33,
+        18,
+        15,
+        13,
+        14,
+        7,
+        17,
+        5,
+        16,
+        23,
+        25,
+        45,
+        57,
+        47,
+        58,
+        49,
+        38,
+        30,
+        32,
+        9,
+        12,
+        11,
+        10,
+        27,
+        6,
+        0,
+        2,
+        1,
+        3,
+        40,
+        50,
+        8,
+        4
+      ],
+      "calibration": {
+        "cost": 72.37522588595353,
+        "excluded_sites": [],
+        "calibration_date": "2026-11-12T19:32:30-05:00"
+      }
+    },
+    {
+      "frames": [
+        {
+          "after_stim_offset": 516,
+          "active": [
+            [
+              124,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 3103,
+          "active": [
+            [
+              122,
+              "Z"
+            ],
+            [
+              124,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 5840,
+          "active": [
+            [
+              120,
+              "Z"
+            ],
+            [
+              124,
+              "Z"
+            ],
+            [
+              129,
+              "Z"
+            ],
+            [
+              130,
+              "Z"
+            ],
+            [
+              146,
+              "Y"
+            ],
+            [
+              147,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 6092,
+          "active": [
+            [
+              120,
+              "Z"
+            ],
+            [
+              124,
+              "Z"
+            ],
+            [
+              129,
+              "Z"
+            ],
+            [
+              132,
+              "Z"
+            ],
+            [
+              133,
+              "Z"
+            ],
+            [
+              144,
+              "Y"
+            ],
+            [
+              150,
+              "Z"
+            ],
+            [
+              151,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 9789,
+          "active": [
+            [
+              113,
+              "Z"
+            ],
+            [
+              120,
+              "Z"
+            ],
+            [
+              123,
+              "Y"
+            ],
+            [
+              127,
+              "Y"
+            ],
+            [
+              130,
+              "Y"
+            ],
+            [
+              142,
+              "Z"
+            ],
+            [
+              144,
+              "Y"
+            ],
+            [
+              147,
+              "Z"
+            ],
+            [
+              148,
+              "Z"
+            ],
+            [
+              152,
+              "Z"
+            ],
+            [
+              153,
+              "Z"
+            ]
+          ]
+        }
+      ],
+      "propagation_events": [
+        {
+          "stim_offset": 3110,
+          "qubits": [
+            122,
+            121
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3118,
+          "qubits": [
+            123,
+            124
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3122,
+          "qubits": [
+            123,
+            122
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3134,
+          "qubits": [
+            123,
+            122
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3392,
+          "qubits": [
+            136,
+            123
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3398,
+          "qubits": [
+            136,
+            123
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3410,
+          "qubits": [
+            143,
+            136
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3416,
+          "qubits": [
+            143,
+            136
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3428,
+          "qubits": [
+            144,
+            143
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3434,
+          "qubits": [
+            144,
+            143
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3551,
+          "qubits": [
+            145,
+            144
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3557,
+          "qubits": [
+            145,
+            144
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        }
+      ],
+      "flipped_measurements": [
+        5,
+        9,
+        85,
+        89,
+        165,
+        169,
+        245,
+        249,
+        325,
+        329,
+        405,
+        409,
+        485,
+        489,
+        565,
+        569,
+        645,
+        649,
+        722,
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        731,
+        740,
+        747,
+        748
+      ],
+      "flipped_final_data": [
+        5,
+        7,
+        9,
+        11,
+        13,
+        15,
+        17,
+        24,
+        43,
+        58,
+        60
+      ],
+      "fired_detectors": 0,
+      "fired_detector_ids": [],
+      "logical_flips": [
+        1
+      ],
+      "label": "reuse15-x-order3210",
+      "basis": "x",
+      "witness_size": 5,
+      "faults": [
+        {
+          "number": 1,
+          "stim_offset": 6092,
+          "paulis": [
+            [
+              151,
+              "Z"
+            ],
+            [
+              150,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 3406,
+            "gate": "cz",
+            "qubits": [
+              151,
+              150
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D1[coords 2,4,0] D10[coords 6,0,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z151*Z150\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #6093 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 151 150\n    }\n}"
+        },
+        {
+          "number": 2,
+          "stim_offset": 5840,
+          "paulis": [
+            [
+              130,
+              "Z"
+            ],
+            [
+              129,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 3272,
+            "gate": "cz",
+            "qubits": [
+              130,
+              129
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D1[coords 2,4,0] D35[coords 16,2,0] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z130*Z129\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #5841 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 130 129\n    }\n}"
+        },
+        {
+          "number": 3,
+          "stim_offset": 9789,
+          "paulis": [
+            [
+              142,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 5357,
+            "gate": "sx",
+            "qubits": [
+              142
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D10[coords 6,0,0] D20[coords 10,0,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z142\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #9790 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 142\n    }\n}"
+        },
+        {
+          "number": 4,
+          "stim_offset": 516,
+          "paulis": [
+            [
+              124,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 324,
+            "gate": "sx",
+            "qubits": [
+              124
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D20[coords 10,0,0] D25[coords 12,2,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z124\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #517 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 124\n    }\n}"
+        },
+        {
+          "number": 5,
+          "stim_offset": 3103,
+          "paulis": [
+            [
+              122,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 1776,
+            "gate": "sx",
+            "qubits": [
+              122
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D25[coords 12,2,0] D35[coords 16,2,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z122\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #3104 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 122\n    }\n}"
+        }
+      ],
+      "cz": 17964,
+      "depth": 3152,
+      "id": "reuse15-x-order3210",
+      "reuse_seed": 15,
+      "cx_order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "source_distance": 9,
+      "initial_layout": [
+        119,
+        134,
+        139,
+        150,
+        144,
+        142,
+        141,
+        140,
+        124,
+        121,
+        116,
+        132,
+        138,
+        135,
+        155,
+        153,
+        149,
+        145,
+        146,
+        143,
+        123,
+        136,
+        101,
+        122,
+        100,
+        120,
+        96,
+        151,
+        152,
+        154,
+        133,
+        130,
+        131,
+        147,
+        148,
+        128,
+        137,
+        126,
+        125,
+        105,
+        102,
+        83,
+        103,
+        82,
+        84,
+        106,
+        104,
+        117,
+        114,
+        127,
+        109,
+        118,
+        108,
+        129,
+        87,
+        97,
+        62,
+        85,
+        64,
+        81,
+        76,
+        80,
+        60,
+        107,
+        113,
+        99,
+        115,
+        112,
+        111,
+        98,
+        110,
+        93,
+        77,
+        66,
+        65,
+        67,
+        63,
+        45,
+        43,
+        42,
+        61,
+        88,
+        86,
+        90,
+        72,
+        91,
+        94,
+        79,
+        73,
+        71,
+        70,
+        47,
+        48,
+        46,
+        56,
+        41,
+        36,
+        21,
+        68,
+        89,
+        95,
+        92,
+        74,
+        75,
+        59,
+        55,
+        51,
+        50,
+        38,
+        49,
+        29,
+        57,
+        26,
+        44,
+        24,
+        22,
+        37,
+        78,
+        69,
+        35,
+        34,
+        19,
+        53,
+        39,
+        33,
+        30,
+        28,
+        27,
+        17,
+        7,
+        25,
+        16,
+        3,
+        4,
+        58,
+        52,
+        54,
+        13,
+        15,
+        11,
+        12,
+        14,
+        31,
+        32,
+        18,
+        10,
+        8,
+        9,
+        6,
+        20,
+        2,
+        1,
+        5,
+        23,
+        40,
+        0
+      ],
+      "calibration": {
+        "cost": 77.92136396092492,
+        "excluded_sites": [],
+        "calibration_date": "2026-11-12T19:32:30-05:00"
+      }
+    },
+    {
+      "frames": [
+        {
+          "after_stim_offset": 12606,
+          "active": [
+            [
+              136,
+              "Z"
+            ],
+            [
+              143,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 22470,
+          "active": [
+            [
+              104,
+              "Z"
+            ],
+            [
+              116,
+              "X"
+            ],
+            [
+              122,
+              "X"
+            ],
+            [
+              142,
+              "X"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 24088,
+          "active": [
+            [
+              30,
+              "Z"
+            ],
+            [
+              31,
+              "Z"
+            ],
+            [
+              104,
+              "X"
+            ],
+            [
+              121,
+              "X"
+            ],
+            [
+              122,
+              "X"
+            ],
+            [
+              136,
+              "X"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 28543,
+          "active": [
+            [
+              8,
+              "X"
+            ],
+            [
+              10,
+              "X"
+            ],
+            [
+              29,
+              "Z"
+            ],
+            [
+              38,
+              "Z"
+            ],
+            [
+              104,
+              "X"
+            ],
+            [
+              124,
+              "X"
+            ],
+            [
+              141,
+              "X"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 35557,
+          "active": [
+            [
+              10,
+              "X"
+            ],
+            [
+              18,
+              "X"
+            ],
+            [
+              28,
+              "X"
+            ],
+            [
+              45,
+              "Z"
+            ],
+            [
+              49,
+              "X"
+            ],
+            [
+              50,
+              "X"
+            ],
+            [
+              62,
+              "Z"
+            ],
+            [
+              63,
+              "Z"
+            ],
+            [
+              84,
+              "X"
+            ],
+            [
+              104,
+              "X"
+            ],
+            [
+              122,
+              "X"
+            ],
+            [
+              123,
+              "X"
+            ],
+            [
+              142,
+              "X"
+            ]
+          ]
+        }
+      ],
+      "propagation_events": [
+        {
+          "stim_offset": 12611,
+          "qubits": [
+            143,
+            136
+          ],
+          "before": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 12613,
+          "qubits": [
+            136,
+            123
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 12618,
+          "qubits": [
+            123,
+            122
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 12624,
+          "qubits": [
+            123,
+            122
+          ],
+          "before": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 12630,
+          "qubits": [
+            123,
+            122
+          ],
+          "before": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 12643,
+          "qubits": [
+            142,
+            143
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 12649,
+          "qubits": [
+            142,
+            143
+          ],
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 12655,
+          "qubits": [
+            142,
+            143
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 12659,
+          "qubits": [
+            141,
+            142
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 12665,
+          "qubits": [
+            141,
+            142
+          ],
+          "before": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 12671,
+          "qubits": [
+            141,
+            142
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 13480,
+          "qubits": [
+            122,
+            121
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "flipped_measurements": [
+        725,
+        733,
+        742,
+        752,
+        761,
+        769,
+        778,
+        787,
+        795
+      ],
+      "flipped_final_data": [
+        11,
+        28,
+        47,
+        68,
+        87,
+        104,
+        123,
+        142,
+        159
+      ],
+      "fired_detectors": 0,
+      "fired_detector_ids": [],
+      "logical_flips": [
+        1
+      ],
+      "label": "reuse15-z-order3210",
+      "basis": "z",
+      "witness_size": 5,
+      "faults": [
+        {
+          "number": 1,
+          "stim_offset": 22470,
+          "paulis": [
+            [
+              104,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 12222,
+            "gate": "sx",
+            "qubits": [
+              104
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D57[coords 8,4,1] D146[coords 10,6,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z104\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #22471 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 104\n    }\n}"
+        },
+        {
+          "number": 2,
+          "stim_offset": 12606,
+          "paulis": [
+            [
+              143,
+              "Z"
+            ],
+            [
+              136,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 6794,
+            "gate": "cz",
+            "qubits": [
+              143,
+              136
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D57[coords 8,4,1] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z143*Z136\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #12607 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 143 136\n    }\n}"
+        },
+        {
+          "number": 3,
+          "stim_offset": 35557,
+          "paulis": [
+            [
+              63,
+              "Z"
+            ],
+            [
+              62,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 19362,
+            "gate": "cz",
+            "qubits": [
+              63,
+              62
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D146[coords 10,6,2] D164[coords 10,10,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z63*Z62\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #35558 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 63 62\n    }\n}"
+        },
+        {
+          "number": 4,
+          "stim_offset": 28543,
+          "paulis": [
+            [
+              29,
+              "Z"
+            ],
+            [
+              38,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 15621,
+            "gate": "cz",
+            "qubits": [
+              29,
+              38
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D164[coords 10,10,2] D182[coords 10,14,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z29*Z38\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #28544 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 29 38\n    }\n}"
+        },
+        {
+          "number": 5,
+          "stim_offset": 24088,
+          "paulis": [
+            [
+              31,
+              "Z"
+            ],
+            [
+              30,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 13088,
+            "gate": "cz",
+            "qubits": [
+              31,
+              30
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D182[coords 10,14,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z31*Z30\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #24089 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 31 30\n    }\n}"
+        }
+      ],
+      "cz": 17964,
+      "depth": 3144,
+      "id": "reuse15-z-order3210",
+      "reuse_seed": 15,
+      "cx_order": [
+        3,
+        2,
+        1,
+        0
+      ],
+      "source_distance": 9,
+      "initial_layout": [
+        119,
+        134,
+        139,
+        150,
+        144,
+        142,
+        141,
+        140,
+        124,
+        121,
+        116,
+        132,
+        138,
+        135,
+        155,
+        153,
+        149,
+        145,
+        146,
+        143,
+        123,
+        136,
+        101,
+        122,
+        100,
+        120,
+        96,
+        151,
+        152,
+        154,
+        133,
+        130,
+        131,
+        147,
+        148,
+        128,
+        137,
+        126,
+        125,
+        105,
+        102,
+        83,
+        103,
+        82,
+        84,
+        106,
+        104,
+        117,
+        114,
+        127,
+        109,
+        118,
+        108,
+        129,
+        87,
+        97,
+        62,
+        85,
+        64,
+        81,
+        76,
+        80,
+        60,
+        107,
+        113,
+        99,
+        115,
+        112,
+        111,
+        98,
+        110,
+        93,
+        77,
+        66,
+        65,
+        67,
+        63,
+        45,
+        43,
+        42,
+        61,
+        88,
+        86,
+        90,
+        72,
+        91,
+        94,
+        79,
+        73,
+        71,
+        70,
+        47,
+        48,
+        46,
+        56,
+        41,
+        36,
+        21,
+        68,
+        89,
+        95,
+        92,
+        74,
+        75,
+        59,
+        55,
+        51,
+        50,
+        38,
+        49,
+        29,
+        57,
+        26,
+        44,
+        24,
+        22,
+        37,
+        78,
+        69,
+        35,
+        34,
+        19,
+        53,
+        39,
+        33,
+        30,
+        28,
+        27,
+        17,
+        7,
+        25,
+        16,
+        3,
+        4,
+        58,
+        52,
+        54,
+        13,
+        15,
+        11,
+        12,
+        14,
+        31,
+        32,
+        18,
+        10,
+        8,
+        9,
+        6,
+        20,
+        2,
+        1,
+        5,
+        23,
+        40,
+        0
+      ],
+      "calibration": {
+        "cost": 77.92136396092492,
+        "excluded_sites": [],
+        "calibration_date": "2026-11-12T19:32:30-05:00"
+      }
+    },
+    {
+      "frames": [
+        {
+          "after_stim_offset": 4191,
+          "active": [
+            [
+              25,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 17214,
+          "active": [
+            [
+              26,
+              "Z"
+            ],
+            [
+              27,
+              "Z"
+            ],
+            [
+              42,
+              "Z"
+            ],
+            [
+              66,
+              "Z"
+            ],
+            [
+              67,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 19508,
+          "active": [
+            [
+              17,
+              "Z"
+            ],
+            [
+              26,
+              "Y"
+            ],
+            [
+              27,
+              "Y"
+            ],
+            [
+              29,
+              "Z"
+            ],
+            [
+              30,
+              "Z"
+            ],
+            [
+              36,
+              "Z"
+            ],
+            [
+              40,
+              "Z"
+            ],
+            [
+              68,
+              "Z"
+            ],
+            [
+              78,
+              "Z"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 29414,
+          "active": [
+            [
+              17,
+              "Z"
+            ],
+            [
+              26,
+              "Z"
+            ],
+            [
+              27,
+              "Z"
+            ],
+            [
+              33,
+              "Z"
+            ],
+            [
+              38,
+              "Z"
+            ],
+            [
+              42,
+              "Z"
+            ],
+            [
+              45,
+              "Z"
+            ],
+            [
+              46,
+              "Z"
+            ],
+            [
+              47,
+              "Z"
+            ],
+            [
+              50,
+              "Z"
+            ],
+            [
+              51,
+              "Z"
+            ],
+            [
+              71,
+              "Z"
+            ]
+          ]
+        }
+      ],
+      "propagation_events": [
+        {
+          "stim_offset": 6858,
+          "qubits": [
+            37,
+            25
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 6864,
+          "qubits": [
+            37,
+            25
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 6974,
+          "qubits": [
+            45,
+            37
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 6980,
+          "qubits": [
+            45,
+            37
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 7010,
+          "qubits": [
+            46,
+            45
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 7016,
+          "qubits": [
+            46,
+            45
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 7654,
+          "qubits": [
+            47,
+            46
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 10199,
+          "qubits": [
+            45,
+            46
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 10205,
+          "qubits": [
+            45,
+            46
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 10525,
+          "qubits": [
+            44,
+            45
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 13687,
+          "qubits": [
+            44,
+            43
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 13693,
+          "qubits": [
+            44,
+            43
+          ],
+          "before": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            1
+          ]
+        }
+      ],
+      "flipped_measurements": [
+        772,
+        773,
+        774,
+        775,
+        776,
+        777,
+        778,
+        779,
+        780
+      ],
+      "flipped_final_data": [
+        110,
+        112,
+        115,
+        117,
+        119,
+        121,
+        123,
+        125,
+        127
+      ],
+      "fired_detectors": 0,
+      "fired_detector_ids": [],
+      "logical_flips": [
+        1
+      ],
+      "label": "reuse16-x-order0213",
+      "basis": "x",
+      "witness_size": 4,
+      "faults": [
+        {
+          "number": 1,
+          "stim_offset": 4191,
+          "paulis": [
+            [
+              25,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 2390,
+            "gate": "sx",
+            "qubits": [
+              25
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D96[coords 14,12,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z25\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #4192 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 25\n    }\n}"
+        },
+        {
+          "number": 2,
+          "stim_offset": 17214,
+          "paulis": [
+            [
+              27,
+              "Z"
+            ],
+            [
+              26,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 9520,
+            "gate": "cz",
+            "qubits": [
+              27,
+              26
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D96[coords 14,12,1] D181[coords 8,14,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z27*Z26\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #17215 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 27 26\n    }\n}"
+        },
+        {
+          "number": 3,
+          "stim_offset": 19508,
+          "paulis": [
+            [
+              30,
+              "Z"
+            ],
+            [
+              29,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 10764,
+            "gate": "cz",
+            "qubits": [
+              30,
+              29
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D179[coords 4,14,2] D181[coords 8,14,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z30*Z29\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #19509 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 30 29\n    }\n}"
+        },
+        {
+          "number": 4,
+          "stim_offset": 29414,
+          "paulis": [
+            [
+              33,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 16245,
+            "gate": "sx",
+            "qubits": [
+              33
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D179[coords 4,14,2] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z33\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #29415 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 33\n    }\n}"
+        }
+      ],
+      "cz": 16518,
+      "depth": 3187,
+      "id": "reuse16-x-order0213",
+      "reuse_seed": 16,
+      "cx_order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "source_distance": 5,
+      "initial_layout": [
+        135,
+        139,
+        134,
+        124,
+        123,
+        142,
+        141,
+        140,
+        121,
+        116,
+        120,
+        105,
+        119,
+        155,
+        154,
+        138,
+        132,
+        145,
+        136,
+        144,
+        143,
+        126,
+        122,
+        101,
+        100,
+        96,
+        103,
+        128,
+        131,
+        130,
+        133,
+        153,
+        152,
+        151,
+        149,
+        150,
+        147,
+        146,
+        127,
+        125,
+        83,
+        102,
+        62,
+        84,
+        85,
+        104,
+        108,
+        109,
+        114,
+        113,
+        148,
+        110,
+        129,
+        118,
+        137,
+        106,
+        117,
+        87,
+        60,
+        81,
+        61,
+        76,
+        86,
+        88,
+        99,
+        115,
+        112,
+        111,
+        92,
+        98,
+        91,
+        90,
+        89,
+        97,
+        68,
+        77,
+        65,
+        80,
+        42,
+        63,
+        64,
+        107,
+        69,
+        74,
+        73,
+        79,
+        95,
+        94,
+        70,
+        72,
+        71,
+        48,
+        57,
+        43,
+        41,
+        36,
+        56,
+        46,
+        66,
+        67,
+        78,
+        55,
+        54,
+        75,
+        59,
+        93,
+        51,
+        58,
+        49,
+        50,
+        28,
+        44,
+        26,
+        45,
+        37,
+        21,
+        20,
+        47,
+        82,
+        33,
+        53,
+        39,
+        52,
+        31,
+        32,
+        30,
+        38,
+        29,
+        17,
+        7,
+        24,
+        16,
+        22,
+        23,
+        25,
+        27,
+        40,
+        35,
+        34,
+        19,
+        15,
+        14,
+        18,
+        13,
+        10,
+        11,
+        9,
+        8,
+        6,
+        5,
+        3,
+        1,
+        4,
+        2,
+        12,
+        0
+      ],
+      "calibration": {
+        "cost": 72.76466104821301,
+        "excluded_sites": [],
+        "calibration_date": "2026-11-12T19:32:30-05:00"
+      }
+    },
+    {
+      "frames": [
+        {
+          "after_stim_offset": 3117,
+          "active": [
+            [
+              8,
+              "X"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 19492,
+          "active": [
+            [
+              6,
+              "X"
+            ],
+            [
+              7,
+              "Y"
+            ],
+            [
+              8,
+              "X"
+            ],
+            [
+              11,
+              "Z"
+            ],
+            [
+              17,
+              "Z"
+            ],
+            [
+              27,
+              "Z"
+            ],
+            [
+              44,
+              "X"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 32529,
+          "active": [
+            [
+              6,
+              "X"
+            ],
+            [
+              7,
+              "Y"
+            ],
+            [
+              8,
+              "X"
+            ],
+            [
+              11,
+              "Z"
+            ],
+            [
+              17,
+              "Z"
+            ],
+            [
+              28,
+              "X"
+            ],
+            [
+              38,
+              "X"
+            ],
+            [
+              66,
+              "Z"
+            ],
+            [
+              68,
+              "X"
+            ],
+            [
+              84,
+              "X"
+            ]
+          ]
+        },
+        {
+          "after_stim_offset": 45814,
+          "active": [
+            [
+              5,
+              "X"
+            ],
+            [
+              6,
+              "X"
+            ],
+            [
+              7,
+              "Y"
+            ],
+            [
+              11,
+              "Z"
+            ],
+            [
+              17,
+              "Z"
+            ],
+            [
+              28,
+              "X"
+            ],
+            [
+              38,
+              "X"
+            ],
+            [
+              48,
+              "X"
+            ],
+            [
+              65,
+              "X"
+            ],
+            [
+              67,
+              "X"
+            ],
+            [
+              78,
+              "X"
+            ],
+            [
+              85,
+              "X"
+            ],
+            [
+              123,
+              "Z"
+            ],
+            [
+              124,
+              "Z"
+            ]
+          ]
+        }
+      ],
+      "propagation_events": [
+        {
+          "stim_offset": 3118,
+          "qubits": [
+            8,
+            7
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3124,
+          "qubits": [
+            8,
+            7
+          ],
+          "before": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 3126,
+          "qubits": [
+            7,
+            6
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 3134,
+          "qubits": [
+            9,
+            8
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 5891,
+          "qubits": [
+            10,
+            9
+          ],
+          "before": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 5897,
+          "qubits": [
+            10,
+            9
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            0
+          ]
+        },
+        {
+          "stim_offset": 6184,
+          "qubits": [
+            7,
+            17
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 6190,
+          "qubits": [
+            7,
+            17
+          ],
+          "before": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 6196,
+          "qubits": [
+            7,
+            17
+          ],
+          "before": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            0
+          ]
+        },
+        {
+          "stim_offset": 6206,
+          "qubits": [
+            8,
+            7
+          ],
+          "before": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "after": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        {
+          "stim_offset": 6212,
+          "qubits": [
+            8,
+            7
+          ],
+          "before": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "after": [
+            0,
+            0,
+            1,
+            1
+          ]
+        },
+        {
+          "stim_offset": 6223,
+          "qubits": [
+            17,
+            7
+          ],
+          "before": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "after": [
+            1,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "flipped_measurements": [
+        61,
+        69,
+        141,
+        149,
+        221,
+        229,
+        301,
+        309,
+        381,
+        389,
+        461,
+        469,
+        541,
+        549,
+        621,
+        629,
+        701,
+        709,
+        725,
+        733,
+        742,
+        751,
+        760,
+        769,
+        778,
+        788,
+        797
+      ],
+      "flipped_final_data": [
+        11,
+        28,
+        47,
+        66,
+        85,
+        104,
+        123,
+        144,
+        163
+      ],
+      "fired_detectors": 0,
+      "fired_detector_ids": [],
+      "logical_flips": [
+        1
+      ],
+      "label": "reuse16-z-order0213",
+      "basis": "z",
+      "witness_size": 4,
+      "faults": [
+        {
+          "number": 1,
+          "stim_offset": 3117,
+          "paulis": [
+            [
+              8,
+              "X"
+            ]
+          ],
+          "native": {
+            "isa_index": 1734,
+            "gate": "sx",
+            "qubits": [
+              8
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D102[coords 10,14,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: X8\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #3118 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 8\n    }\n}"
+        },
+        {
+          "number": 2,
+          "stim_offset": 19492,
+          "paulis": [
+            [
+              44,
+              "X"
+            ]
+          ],
+          "native": {
+            "isa_index": 10686,
+            "gate": "sx",
+            "qubits": [
+              44
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D102[coords 10,14,1] D164[coords 10,10,2]\n    CircuitErrorLocation {\n        flipped_pauli_product: X44\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #19493 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 44\n    }\n}"
+        },
+        {
+          "number": 3,
+          "stim_offset": 32529,
+          "paulis": [
+            [
+              84,
+              "X"
+            ]
+          ],
+          "native": {
+            "isa_index": 17869,
+            "gate": "sx",
+            "qubits": [
+              84
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D164[coords 10,10,2] D226[coords 10,6,3]\n    CircuitErrorLocation {\n        flipped_pauli_product: X84\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #32530 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 84\n    }\n}"
+        },
+        {
+          "number": 4,
+          "stim_offset": 45814,
+          "paulis": [
+            [
+              124,
+              "Z"
+            ],
+            [
+              123,
+              "Z"
+            ]
+          ],
+          "native": {
+            "isa_index": 25178,
+            "gate": "cz",
+            "qubits": [
+              124,
+              123
+            ]
+          },
+          "explanation": "ExplainedError {\n    dem_error_terms: D226[coords 10,6,3] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z124*Z123\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #45815 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 124 123\n    }\n}"
+        }
+      ],
+      "cz": 16518,
+      "depth": 3179,
+      "id": "reuse16-z-order0213",
+      "reuse_seed": 16,
+      "cx_order": [
+        0,
+        2,
+        1,
+        3
+      ],
+      "source_distance": 5,
+      "initial_layout": [
+        135,
+        139,
+        134,
+        124,
+        123,
+        142,
+        141,
+        140,
+        121,
+        116,
+        120,
+        105,
+        119,
+        155,
+        154,
+        138,
+        132,
+        145,
+        136,
+        144,
+        143,
+        126,
+        122,
+        101,
+        100,
+        96,
+        103,
+        128,
+        131,
+        130,
+        133,
+        153,
+        152,
+        151,
+        149,
+        150,
+        147,
+        146,
+        127,
+        125,
+        83,
+        102,
+        62,
+        84,
+        85,
+        104,
+        108,
+        109,
+        114,
+        113,
+        148,
+        110,
+        129,
+        118,
+        137,
+        106,
+        117,
+        87,
+        60,
+        81,
+        61,
+        76,
+        86,
+        88,
+        99,
+        115,
+        112,
+        111,
+        92,
+        98,
+        91,
+        90,
+        89,
+        97,
+        68,
+        77,
+        65,
+        80,
+        42,
+        63,
+        64,
+        107,
+        69,
+        74,
+        73,
+        79,
+        95,
+        94,
+        70,
+        72,
+        71,
+        48,
+        57,
+        43,
+        41,
+        36,
+        56,
+        46,
+        66,
+        67,
+        78,
+        55,
+        54,
+        75,
+        59,
+        93,
+        51,
+        58,
+        49,
+        50,
+        28,
+        44,
+        26,
+        45,
+        37,
+        21,
+        20,
+        47,
+        82,
+        33,
+        53,
+        39,
+        52,
+        31,
+        32,
+        30,
+        38,
+        29,
+        17,
+        7,
+        24,
+        16,
+        22,
+        23,
+        25,
+        27,
+        40,
+        35,
+        34,
+        19,
+        15,
+        14,
+        18,
+        13,
+        10,
+        11,
+        9,
+        8,
+        6,
+        5,
+        3,
+        1,
+        4,
+        2,
+        12,
+        0
+      ],
+      "calibration": {
+        "cost": 72.76466104821301,
+        "excluded_sites": [],
+        "calibration_date": "2026-11-12T19:32:30-05:00"
+      }
+    }
+  ]
+}

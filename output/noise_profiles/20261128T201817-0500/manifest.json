@@ -1,0 +1,28 @@
+{
+  "retrieved_at": "2026-11-29T01:18:17.464032+00:00",
+  "snapshots": [
+    {
+      "backend": "ibm_marrakesh",
+      "file": "ibm_marrakesh.json",
+      "sha256": "16ee7912b300e7a23c8159ede224f6c0b7e1d0946578eb9657209b09cf3e9240",
+      "raw_file": "ibm_marrakesh-raw.json",
+      "raw_sha256": "aaa85f75e35f432c1e4b96340916719baf6713cfd4e255aa9d32c1e2dde3ea3c"
+    },
+    {
+      "backend": "ibm_fez",
+      "file": "ibm_fez.json",
+      "sha256": "76a30e20c6d0413d822b2d9a884ffaba146d8684c0fff5fe8fd508e73f9894f8",
+      "raw_file": "ibm_fez-raw.json",
+      "raw_sha256": "f3ddbaa52235e43353cce3a273fb59fc6181ffdc8769d1c710d6378ec6bb565f"
+    },
+    {
+      "backend": "ibm_kingston",
+      "file": "ibm_kingston.json",
+      "sha256": "2eb0f6f45a093006e8081cbff3b35b834466315fafb8097c3a333a497ec7ef12",
+      "raw_file": "ibm_kingston-raw.json",
+      "raw_sha256": "6b08b6c876b38f318d278a0ed68306ca546ac764e720b958730cd806de297a20"
+    }
+  ],
+  "qpu_executions": 0,
+  "qpu_seconds": 0
+}

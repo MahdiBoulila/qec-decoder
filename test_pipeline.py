@@ -7,11 +7,44 @@ import numpy as np
 import stim
 from qiskit import transpile
 from qiskit_aer import AerSimulator
-from pipeline import to_qiskit, measurement_array, benchmark, generated_memory, qubit_mapping, with_noise_probability
+from pipeline import (to_qiskit, measurement_array, benchmark, generated_memory,
+                      qubit_mapping, reused_surface_memory, with_noise_probability)
 
 
 class PipelineTests(unittest.TestCase):
     """Check translation semantics, measurement order, surface-code resources, and decoder scoring."""
+    def test_shared_ancillas_preserve_checks_and_readout_boundaries(self):
+        """Retiring five physical wires must preserve all check records in both bases."""
+        for basis in ('x', 'z'):
+            with self.subTest(basis=basis):
+                circuit = reused_surface_memory(rounds=3, basis=basis)
+                reference = generated_memory(distance=9, rounds=3, basis=basis)
+                self.assertEqual(len(qubit_mapping(circuit)), 156)
+                self.assertEqual(circuit.num_measurements, 321)
+                self.assertEqual(circuit.get_detector_coordinates(),
+                                 reference.get_detector_coordinates())
+                # Nondeterministic boundaries or invalid record offsets fail DEM construction.
+                circuit.detector_error_model(decompose_errors=True)
+                detectors, logical = circuit.without_noise().compile_detector_sampler(
+                    seed=42).sample(16, separate_observables=True)
+                self.assertFalse(detectors.any())
+                self.assertFalse(logical.any())
+
+    def test_reused_extraction_order_rejects_invalid_check_semantics(self):
+        """Layer reordering must retain deterministic checks before hardware compilation."""
+        for basis in ('x', 'z'):
+            circuit = reused_surface_memory(rounds=3, basis=basis, reuse_seed=14,
+                                             cx_order=(3, 2, 1, 0))
+            circuit.detector_error_model(decompose_errors=True)
+            detectors, logical = circuit.without_noise().compile_detector_sampler(
+                seed=19).sample(16, separate_observables=True)
+            self.assertFalse(detectors.any())
+            self.assertFalse(logical.any())
+        with self.assertRaises(ValueError):
+            reused_surface_memory(cx_order=(0, 0, 1, 2))
+        with self.assertRaises(ValueError):
+            reused_surface_memory(cx_order=(0, 1, 3, 2))
+
     def test_si1000_samples_keep_final_boundary_and_disjoint_splits(self):
         """Validate source-based sampling, final-boundary alignment, integrity and repeatability."""
         from sweep import create_si1000_dataset, si1000_training_arrays

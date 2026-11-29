@@ -1,0 +1,1230 @@
+[
+  {
+    "frames": [
+      {
+        "after_stim_offset": 52,
+        "active": [
+          [
+            100,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 8260,
+        "active": [
+          [
+            100,
+            "Z"
+          ],
+          [
+            101,
+            "Z"
+          ],
+          [
+            116,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 23853,
+        "active": [
+          [
+            100,
+            "Z"
+          ],
+          [
+            102,
+            "Z"
+          ],
+          [
+            122,
+            "Z"
+          ],
+          [
+            151,
+            "Z"
+          ],
+          [
+            152,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 25225,
+        "active": [
+          [
+            100,
+            "Z"
+          ],
+          [
+            102,
+            "Z"
+          ],
+          [
+            122,
+            "Z"
+          ],
+          [
+            129,
+            "Z"
+          ],
+          [
+            139,
+            "Z"
+          ],
+          [
+            147,
+            "Z"
+          ],
+          [
+            148,
+            "Z"
+          ],
+          [
+            152,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 26277,
+        "active": [
+          [
+            100,
+            "Z"
+          ],
+          [
+            102,
+            "Z"
+          ],
+          [
+            122,
+            "Z"
+          ],
+          [
+            129,
+            "Z"
+          ],
+          [
+            139,
+            "Z"
+          ],
+          [
+            142,
+            "Z"
+          ],
+          [
+            143,
+            "Z"
+          ],
+          [
+            146,
+            "Y"
+          ],
+          [
+            148,
+            "Y"
+          ],
+          [
+            149,
+            "Z"
+          ],
+          [
+            152,
+            "Z"
+          ]
+        ]
+      }
+    ],
+    "propagation_events": [
+      {
+        "stim_offset": 8265,
+        "qubits": [
+          116,
+          121
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          0,
+          1
+        ]
+      },
+      {
+        "stim_offset": 8271,
+        "qubits": [
+          116,
+          121
+        ],
+        "before": [
+          0,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "stim_offset": 8283,
+        "qubits": [
+          122,
+          121
+        ],
+        "before": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 8293,
+        "qubits": [
+          116,
+          121
+        ],
+        "before": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "after": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "stim_offset": 8299,
+        "qubits": [
+          116,
+          121
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "stim_offset": 8311,
+        "qubits": [
+          101,
+          116
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 8317,
+        "qubits": [
+          101,
+          116
+        ],
+        "before": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "stim_offset": 8329,
+        "qubits": [
+          102,
+          101
+        ],
+        "before": [
+          0,
+          0,
+          1,
+          1
+        ],
+        "after": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "stim_offset": 8335,
+        "qubits": [
+          102,
+          101
+        ],
+        "before": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "stim_offset": 13334,
+        "qubits": [
+          101,
+          100
+        ],
+        "before": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 15784,
+        "qubits": [
+          102,
+          101
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 15790,
+        "qubits": [
+          102,
+          101
+        ],
+        "before": [
+          1,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "flipped_measurements": [
+      4,
+      6,
+      84,
+      86,
+      164,
+      166,
+      244,
+      246,
+      324,
+      326,
+      404,
+      406,
+      484,
+      486,
+      564,
+      566,
+      644,
+      646,
+      722,
+      723,
+      724,
+      725,
+      726,
+      727,
+      728,
+      730,
+      738
+    ],
+    "flipped_final_data": [
+      5,
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      22,
+      39
+    ],
+    "fired_detectors": 0,
+    "fired_detector_ids": [],
+    "logical_flips": [
+      1
+    ],
+    "label": "ancilla-shuttle",
+    "basis": "x",
+    "witness_size": 5,
+    "faults": [
+      {
+        "number": 1,
+        "stim_offset": 52,
+        "paulis": [
+          [
+            100,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 34,
+          "gate": "sx",
+          "qubits": [
+            100
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D35[coords 16,2,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z100\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #53 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 100\n    }\n}",
+        "routing_context": {
+          "source_index": 17,
+          "gate": "h",
+          "source_wires": [
+            10
+          ]
+        }
+      },
+      {
+        "number": 2,
+        "stim_offset": 8260,
+        "paulis": [
+          [
+            101,
+            "Z"
+          ],
+          [
+            116,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 4553,
+          "gate": "cz",
+          "qubits": [
+            101,
+            116
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D35[coords 16,2,0] D49[coords 12,2,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z101*Z116\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #8261 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 101 116\n    }\n}",
+        "routing_context": {
+          "source_index": 410,
+          "gate": "cx",
+          "source_wires": [
+            9,
+            24
+          ],
+          "role": "ancilla_transport"
+        }
+      },
+      {
+        "number": 3,
+        "stim_offset": 25225,
+        "paulis": [
+          [
+            147,
+            "Z"
+          ],
+          [
+            148,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 13280,
+          "gate": "cz",
+          "qubits": [
+            147,
+            148
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D45[coords 4,2,1] D47[coords 8,2,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z147*Z148\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #25226 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 147 148\n    }\n}",
+        "routing_context": {
+          "source_index": 533,
+          "gate": "cx",
+          "source_wires": [
+            3,
+            16
+          ],
+          "role": "ancilla_transport"
+        }
+      },
+      {
+        "number": 4,
+        "stim_offset": 23853,
+        "paulis": [
+          [
+            151,
+            "Z"
+          ],
+          [
+            152,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 12580,
+          "gate": "cz",
+          "qubits": [
+            151,
+            152
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D45[coords 4,2,1] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z151*Z152\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #23854 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 151 152\n    }\n}",
+        "routing_context": {
+          "source_index": 526,
+          "gate": "cx",
+          "source_wires": [
+            29,
+            47
+          ],
+          "role": "ancilla_transport"
+        }
+      },
+      {
+        "number": 5,
+        "stim_offset": 26277,
+        "paulis": [
+          [
+            143,
+            "Z"
+          ],
+          [
+            142,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 13822,
+          "gate": "cz",
+          "qubits": [
+            143,
+            142
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D47[coords 8,2,1] D49[coords 12,2,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z143*Z142\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #26278 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 143 142\n    }\n}",
+        "routing_context": {
+          "source_index": 541,
+          "gate": "cx",
+          "source_wires": [
+            5,
+            20
+          ],
+          "role": "ancilla_transport"
+        }
+      }
+    ],
+    "cz": 40824,
+    "depth": 16416,
+    "swap_count": 12744,
+    "data_data_swaps": 0
+  },
+  {
+    "frames": [
+      {
+        "after_stim_offset": 3125,
+        "active": [
+          [
+            39,
+            "Z"
+          ],
+          [
+            53,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 10878,
+        "active": [
+          [
+            39,
+            "X"
+          ],
+          [
+            53,
+            "X"
+          ],
+          [
+            59,
+            "X"
+          ],
+          [
+            71,
+            "X"
+          ],
+          [
+            107,
+            "Z"
+          ],
+          [
+            108,
+            "Z"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 14135,
+        "active": [
+          [
+            35,
+            "X"
+          ],
+          [
+            39,
+            "X"
+          ],
+          [
+            53,
+            "X"
+          ],
+          [
+            59,
+            "X"
+          ],
+          [
+            71,
+            "X"
+          ],
+          [
+            90,
+            "Z"
+          ],
+          [
+            97,
+            "X"
+          ],
+          [
+            108,
+            "X"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 19015,
+        "active": [
+          [
+            35,
+            "X"
+          ],
+          [
+            39,
+            "X"
+          ],
+          [
+            53,
+            "X"
+          ],
+          [
+            55,
+            "Y"
+          ],
+          [
+            59,
+            "X"
+          ],
+          [
+            71,
+            "X"
+          ],
+          [
+            73,
+            "X"
+          ],
+          [
+            78,
+            "Z"
+          ],
+          [
+            86,
+            "X"
+          ],
+          [
+            91,
+            "Y"
+          ],
+          [
+            94,
+            "Z"
+          ],
+          [
+            97,
+            "X"
+          ],
+          [
+            108,
+            "X"
+          ]
+        ]
+      },
+      {
+        "after_stim_offset": 48294,
+        "active": [
+          [
+            35,
+            "X"
+          ],
+          [
+            53,
+            "X"
+          ],
+          [
+            55,
+            "Z"
+          ],
+          [
+            71,
+            "X"
+          ],
+          [
+            73,
+            "X"
+          ],
+          [
+            86,
+            "X"
+          ],
+          [
+            91,
+            "Y"
+          ],
+          [
+            94,
+            "Y"
+          ],
+          [
+            108,
+            "X"
+          ],
+          [
+            112,
+            "Z"
+          ],
+          [
+            124,
+            "X"
+          ],
+          [
+            144,
+            "Z"
+          ],
+          [
+            145,
+            "Z"
+          ],
+          [
+            147,
+            "X"
+          ]
+        ]
+      }
+    ],
+    "propagation_events": [
+      {
+        "stim_offset": 3130,
+        "qubits": [
+          39,
+          53
+        ],
+        "before": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3136,
+        "qubits": [
+          53,
+          52
+        ],
+        "before": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "stim_offset": 3142,
+        "qubits": [
+          53,
+          52
+        ],
+        "before": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3148,
+        "qubits": [
+          53,
+          52
+        ],
+        "before": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3154,
+        "qubits": [
+          52,
+          51
+        ],
+        "before": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "stim_offset": 3160,
+        "qubits": [
+          52,
+          51
+        ],
+        "before": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3166,
+        "qubits": [
+          52,
+          51
+        ],
+        "before": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3172,
+        "qubits": [
+          51,
+          58
+        ],
+        "before": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "stim_offset": 3178,
+        "qubits": [
+          51,
+          58
+        ],
+        "before": [
+          1,
+          0,
+          1,
+          1
+        ],
+        "after": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3184,
+        "qubits": [
+          51,
+          58
+        ],
+        "before": [
+          0,
+          1,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "stim_offset": 3190,
+        "qubits": [
+          58,
+          71
+        ],
+        "before": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "after": [
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "stim_offset": 3200,
+        "qubits": [
+          51,
+          58
+        ],
+        "before": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "after": [
+          0,
+          1,
+          1,
+          0
+        ]
+      }
+    ],
+    "flipped_measurements": [
+      39,
+      48,
+      119,
+      128,
+      199,
+      208,
+      279,
+      288,
+      359,
+      368,
+      439,
+      448,
+      519,
+      528,
+      599,
+      608,
+      679,
+      688,
+      723,
+      732,
+      741,
+      750,
+      759,
+      767,
+      775,
+      784,
+      793
+    ],
+    "flipped_final_data": [
+      7,
+      26,
+      45,
+      64,
+      83,
+      100,
+      117,
+      136,
+      155
+    ],
+    "fired_detectors": 0,
+    "fired_detector_ids": [],
+    "logical_flips": [
+      1
+    ],
+    "label": "ancilla-shuttle",
+    "basis": "z",
+    "witness_size": 5,
+    "faults": [
+      {
+        "number": 1,
+        "stim_offset": 3125,
+        "paulis": [
+          [
+            39,
+            "Z"
+          ],
+          [
+            53,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 1796,
+          "gate": "cz",
+          "qubits": [
+            39,
+            53
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D15[coords 6,14,0]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z39*Z53\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #3126 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 39 53\n    }\n}",
+        "routing_context": {
+          "source_index": 275,
+          "gate": "cx",
+          "source_wires": [
+            120,
+            119
+          ],
+          "role": "ancilla_transport"
+        }
+      },
+      {
+        "number": 2,
+        "stim_offset": 19015,
+        "paulis": [
+          [
+            55,
+            "Z"
+          ],
+          [
+            59,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 10028,
+          "gate": "cz",
+          "qubits": [
+            55,
+            59
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D15[coords 6,14,0] D82[coords 6,10,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z55*Z59\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #19016 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 55 59\n    }\n}",
+        "routing_context": {
+          "source_index": 419,
+          "gate": "cx",
+          "source_wires": [
+            105,
+            85
+          ],
+          "role": "ancilla_transport"
+        }
+      },
+      {
+        "number": 3,
+        "stim_offset": 10878,
+        "paulis": [
+          [
+            107,
+            "Z"
+          ],
+          [
+            108,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 5828,
+          "gate": "cz",
+          "qubits": [
+            107,
+            108
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D17[coords 8,8,0] D57[coords 8,4,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z107*Z108\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #10879 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 107 108\n    }\n}",
+        "routing_context": {
+          "source_index": 352,
+          "gate": "cx",
+          "source_wires": [
+            53,
+            37
+          ],
+          "role": "ancilla_return"
+        }
+      },
+      {
+        "number": 4,
+        "stim_offset": 14135,
+        "paulis": [
+          [
+            90,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 7519,
+          "gate": "sx",
+          "qubits": [
+            90
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D17[coords 8,8,0] D82[coords 6,10,1]\n    CircuitErrorLocation {\n        flipped_pauli_product: Z90\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #14136 (DEPOLARIZE1) in the circuit\n            at target #1 of the instruction\n            resolving to DEPOLARIZE1(0.01) 90\n    }\n}",
+        "routing_context": {
+          "source_index": 384,
+          "gate": "cx",
+          "source_wires": [
+            85,
+            86
+          ],
+          "role": "ancilla_transport"
+        }
+      },
+      {
+        "number": 5,
+        "stim_offset": 48294,
+        "paulis": [
+          [
+            144,
+            "Z"
+          ],
+          [
+            145,
+            "Z"
+          ]
+        ],
+        "measurement_record": null,
+        "native": {
+          "isa_index": 25441,
+          "gate": "cz",
+          "qubits": [
+            144,
+            145
+          ]
+        },
+        "explanation": "ExplainedError {\n    dem_error_terms: D57[coords 8,4,1] L0\n    CircuitErrorLocation {\n        flipped_pauli_product: Z144*Z145\n        Circuit location stack trace:\n            (after 0 TICKs)\n            at instruction #48295 (DEPOLARIZE2) in the circuit\n            at targets #1 to #2 of the instruction\n            resolving to DEPOLARIZE2(0.01) 144 145\n    }\n}",
+        "routing_context": {
+          "source_index": 963,
+          "gate": "cx",
+          "source_wires": [
+            18,
+            4
+          ],
+          "role": "ancilla_transport"
+        }
+      }
+    ],
+    "cz": 40824,
+    "depth": 16408,
+    "swap_count": 12744,
+    "data_data_swaps": 0
+  }
+]

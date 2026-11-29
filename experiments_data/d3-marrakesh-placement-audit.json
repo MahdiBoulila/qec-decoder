@@ -1,0 +1,233 @@
+{
+  "source": "clean-memory-d3-z-r1.qpy",
+  "source_interaction_pairs": 24,
+  "initial_direct_pairs": 8,
+  "native_cz_gates": 66,
+  "native_edge_counts": [
+    {
+      "edge": [
+        3,
+        4
+      ],
+      "cz_count": 4
+    },
+    {
+      "edge": [
+        3,
+        16
+      ],
+      "cz_count": 1
+    },
+    {
+      "edge": [
+        4,
+        5
+      ],
+      "cz_count": 4
+    },
+    {
+      "edge": [
+        5,
+        6
+      ],
+      "cz_count": 3
+    },
+    {
+      "edge": [
+        6,
+        7
+      ],
+      "cz_count": 6
+    },
+    {
+      "edge": [
+        7,
+        8
+      ],
+      "cz_count": 3
+    },
+    {
+      "edge": [
+        7,
+        17
+      ],
+      "cz_count": 4
+    },
+    {
+      "edge": [
+        8,
+        9
+      ],
+      "cz_count": 4
+    },
+    {
+      "edge": [
+        9,
+        10
+      ],
+      "cz_count": 4
+    },
+    {
+      "edge": [
+        10,
+        11
+      ],
+      "cz_count": 2
+    },
+    {
+      "edge": [
+        16,
+        23
+      ],
+      "cz_count": 5
+    },
+    {
+      "edge": [
+        17,
+        27
+      ],
+      "cz_count": 7
+    },
+    {
+      "edge": [
+        23,
+        24
+      ],
+      "cz_count": 6
+    },
+    {
+      "edge": [
+        24,
+        25
+      ],
+      "cz_count": 2
+    },
+    {
+      "edge": [
+        25,
+        26
+      ],
+      "cz_count": 4
+    },
+    {
+      "edge": [
+        26,
+        27
+      ],
+      "cz_count": 3
+    },
+    {
+      "edge": [
+        27,
+        28
+      ],
+      "cz_count": 4
+    }
+  ],
+  "checks": [
+    {
+      "source_check": 2,
+      "type": "X check",
+      "initial_physical_site": 16,
+      "initial_data_sites": [
+        24,
+        23
+      ],
+      "direct_initial_data_sites": [
+        23
+      ]
+    },
+    {
+      "source_check": 9,
+      "type": "Z check",
+      "initial_physical_site": 26,
+      "initial_data_sites": [
+        24,
+        23,
+        25,
+        27
+      ],
+      "direct_initial_data_sites": [
+        25,
+        27
+      ]
+    },
+    {
+      "source_check": 11,
+      "type": "X check",
+      "initial_physical_site": 5,
+      "initial_data_sites": [
+        23,
+        3,
+        27,
+        6
+      ],
+      "direct_initial_data_sites": [
+        6
+      ]
+    },
+    {
+      "source_check": 13,
+      "type": "Z check",
+      "initial_physical_site": 4,
+      "initial_data_sites": [
+        3,
+        6
+      ],
+      "direct_initial_data_sites": [
+        3
+      ]
+    },
+    {
+      "source_check": 14,
+      "type": "Z check",
+      "initial_physical_site": 17,
+      "initial_data_sites": [
+        25,
+        28
+      ],
+      "direct_initial_data_sites": []
+    },
+    {
+      "source_check": 16,
+      "type": "X check",
+      "initial_physical_site": 7,
+      "initial_data_sites": [
+        25,
+        27,
+        28,
+        8
+      ],
+      "direct_initial_data_sites": [
+        8
+      ]
+    },
+    {
+      "source_check": 18,
+      "type": "Z check",
+      "initial_physical_site": 10,
+      "initial_data_sites": [
+        27,
+        6,
+        8,
+        11
+      ],
+      "direct_initial_data_sites": [
+        11
+      ]
+    },
+    {
+      "source_check": 25,
+      "type": "X check",
+      "initial_physical_site": 9,
+      "initial_data_sites": [
+        8,
+        11
+      ],
+      "direct_initial_data_sites": [
+        8
+      ]
+    }
+  ],
+  "note": "Required dashed pairs are not hardware connections or actual routing paths."
+}

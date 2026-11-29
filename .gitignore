@@ -1,8 +1,12 @@
 runs/
 .venv/
 __pycache__/
+.pytest_cache/
 .env
 .env.*
+qiskit-ibm.json
 *.qpy
+!output/clean-memory-*.qpy
+!output/surface-d9-reuse-*-marrakesh-ranked.qpy
 *.npy
 *.npz
