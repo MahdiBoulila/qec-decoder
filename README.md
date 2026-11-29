@@ -1,5 +1,9 @@
 # Crumble → Stim → IBM Quantum → decoding → benchmarks
 
+For account setup, local IBM job downloads and offline browsing, follow the
+[IBM account and local-data tutorial](IBM-ACCOUNT-TUTORIAL.md). The **Local IBM data**
+page preserves Sampler registers independently of the circuit-aware QEC replay.
+
 ## Start the Observatory
 
 Run from the source directory: `qec-pipeline` in the research workspace, or the

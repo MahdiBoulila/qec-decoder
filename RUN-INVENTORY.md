@@ -572,3 +572,14 @@ The [report](../experiments_data/ibm-noise-profile-20261128-report.md) links the
 The repository update includes the current source, corrected data/ancilla mapping and recovered-routing views, fresh noise-profile explorer, selected baseline measurement/QPY evidence, calibration snapshots, graphs, report and slide deck. Large legacy shot/dataset archives, environments and credentials are excluded. A shared path helper supports both the nested working source folder and flat GitHub checkout; optional legacy archives no longer prevent inspecting the bundled clean d5 shots. Byte-preserving Git attributes keep calibration and circuit fingerprints reproducible across platforms.
 
 The prepared flat checkout's test suite completed 41 tests with two optional-archive skips. The initial sandbox-only test attempt could not access TQEC's external cache; the cache-enabled verification passed. Additional local HTTP checks verify the included hardware/noise routes before publication. This is a calibration comparison, not a new experiment establishing hardware drift, Pauli fault rates, or a better logical decoder.
+# Local IBM archive — November 29, 2026
+
+The research workspace now contains a private, ignored `local_data/ibm/` archive:
+7 QEC jobs, 272 saved cases/PUBs and 1,336,020 register-shot records (25.33 MiB).
+The clean baseline job `dc1jj5eq4uuc73a415h0` was retrieved again from IBM; all
+24 PUBs match the original saved measurement arrays exactly. Other entries were
+imported from existing local case records and retain that provenance. Legacy
+single-circuit records remain in their original run directories. No new QPU work
+was submitted. The source repository includes the archive CLI, offline browser
+and account tutorial, not these private archives or credentials.
+
