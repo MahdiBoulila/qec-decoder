@@ -254,6 +254,19 @@ Sources: [Crumble manual](https://github.com/quantumlib/Stim/blob/main/glue/crum
 
 <!-- decoder-literature-entry -->
 
+## PDF batch extraction
+
+Extract text from research papers and technical documents in batch:
+
+```powershell
+python pdf_extract.py ~/Documents/papers --out ~/papers_extracted
+python pdf_extract.py ~/Documents/papers --combine  # single output file
+python pdf_extract.py ~/Documents/papers --recursive  # recurse into subdirs
+python pdf_extract.py ~/Downloads --min-size 1024  # skip tiny files
+```
+
+Produces per-PDF markdown files, a `manifest.json` summary, and optionally `ALL_EXTRACTED.md`. Uses pdfplumber (layout-aware) with pypdf fallback for metadata. Requires `venv-pdf`. See `pdf_extract.py --help` for full options.
+
 ## Decoder literature database
 
 The [literature report](runs/pymatching2-comparison/report.md#decoder-literature-database) and `literature_database` in the existing [comparison JSON](runs/pymatching2-comparison/comparison.json) contain a dated, cited seed catalogue of high-accuracy and fast QEC decoders. Read it with `python -B compare_pymatching.py --literature`; filter with `--literature-decoder alphaqubit`, or request machine-readable metadata with `--literature-json`.

@@ -2,10 +2,11 @@
 
 This inventory separates the origin of measurement data from classical decoding. PyMatching always ran locally in these experiments.
 
-## Project checklist — updated November 28, 2026
+## Project checklist — updated December 1, 2026
 
 ### Completed
 
+- [x] **PDF batch extraction pipeline** (`pdf_extract.py`). Batch-extract text from PDF research papers with layout-aware pdfplumber + pypdf metadata. Outputs per-PDF markdown, `manifest.json`, and optional `ALL_EXTRACTED.md` combine mode. Tested on 6 arXiv papers (400K chars). See README.
 - [x] Retrieve fresh November 28 calibration profiles for Marrakesh, Fez and Kingston; compare four saved snapshots with matched-component deltas, coverage flags, distributions and coupling maps. Metadata retrieval consumed no QPU time.
 - [x] Publish the source files to the private [qec-decoder repository](https://github.com/MahdiBoulila/qec-decoder). Clone it into a clean checkout, boot the Observatory in `qiskit-env`, and verify the six built-in Stim demos and a shot replay.
 - [x] Run the X/Z memory sweep in Stim at distances 7, 9, and 11. On IBM, retrieve the distance-7 pilots and their calibration and job metrics. See the [memory sweep and pilots](#november-11-2026-x-and-z-memory-at-distances-7-9-and-11).
